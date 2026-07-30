@@ -50,37 +50,37 @@ const absoluteImage = computed(() => {
 
 const canonicalUrl = computed(() => `${config.public.siteUrl}/blog/${blogSlug}`)
 
-useSeoMeta(() => ({
-  'title': blogTitle.value,
-  'description': blogDescription.value,
-  'ogTitle': `${blogTitle.value} | Jakub Tutka | Developer Portfolio`,
-  'ogDescription': blogDescription.value,
-  'ogImage': absoluteImage.value,
-  'ogImageAlt': blogTitle.value,
-  'ogType': 'article',
-  'ogSiteName': 'Jakub Tutka | Developer Portfolio',
-  'ogLocale': locale.value === 'en'
+useSeoMeta({
+  title: () => blogTitle.value,
+  description: () => blogDescription.value,
+  ogTitle: () => `${blogTitle.value} | Jakub Tutka | Developer Portfolio`,
+  ogDescription: () => blogDescription.value,
+  ogImage: () => absoluteImage.value,
+  ogImageAlt: () => blogTitle.value,
+  ogType: 'article',
+  ogSiteName: 'Jakub Tutka | Developer Portfolio',
+  ogLocale: () => (locale.value === 'en'
     ? 'en_US'
-    : 'pl_PL',
-  'ogLocaleAlternate': locale.value === 'en'
+    : 'pl_PL'),
+  ogLocaleAlternate: () => (locale.value === 'en'
     ? 'pl_PL'
-    : 'en_US',
-  'article:published_time': selectedBlog.value?.publishDate || undefined,
-  'article:modified_time': selectedBlog.value?.publishDate || undefined,
-  'article:author': 'Jakub Tutka',
-  'twitterCard': selectedBlog.value?.image
+    : 'en_US'),
+  articlePublishedTime: () => selectedBlog.value?.publishDate || undefined,
+  articleModifiedTime: () => selectedBlog.value?.publishDate || undefined,
+  articleAuthor: ['Jakub Tutka'],
+  twitterCard: () => (selectedBlog.value?.image
     ? 'summary_large_image'
-    : 'summary',
-  'twitterTitle': blogTitle.value,
-  'twitterDescription': blogDescription.value,
-  'twitterImage': absoluteImage.value,
-  'twitterSite': '@JakubTutka',
-  'twitterCreator': '@JakubTutka',
-  'keywords': selectedBlog.value?.category
+    : 'summary'),
+  twitterTitle: () => blogTitle.value,
+  twitterDescription: () => blogDescription.value,
+  twitterImage: () => absoluteImage.value,
+  twitterSite: '@JakubTutka',
+  twitterCreator: '@JakubTutka',
+  keywords: () => (selectedBlog.value?.category
     ? `${getCategoryTitle(selectedBlog.value.category)}, development, programming`
-    : '',
-  'robots': 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-}))
+    : ''),
+  robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+})
 
 useHead(() => ({
   link: [
@@ -588,11 +588,6 @@ onUnmounted(() => {
   grid-template-columns: 1fr;
 }
 
-.toc {
-  position: sticky;
-  top: calc(var(--nav-h) + 24px);
-}
-
 .toc-label {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -691,7 +686,6 @@ onUnmounted(() => {
   }
 
   .toc {
-    position: static;
     margin-bottom: 8px;
   }
 

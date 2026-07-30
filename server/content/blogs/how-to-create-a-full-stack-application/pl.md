@@ -1,3 +1,5 @@
+> **Uwaga o wersjach.** Opublikowano w czerwcu 2025, ostatni przegląd w **lipcu 2026**. Architektura i struktura projektu są tutaj stabilne, ale wersje pakietów i domyślne ustawienia frameworków idą dalej — sprawdź aktualną dokumentację, zanim przypniesz cokolwiek z tutoriala. Jedna zmiana warta zaznaczenia: ten przewodnik korzysta teraz z **asynchronicznego API PyMongo** zamiast `motor`, którego MongoDB uznało za przestarzały w 2025 i który zakończył wsparcie w maju 2026. Jeśli idziesz za starszym tutorialem instalującym `motor`, to jest ta część do aktualizacji.
+
 ## Świat Web Developmentu: Front End, Back End i Full Stack — czym się różnią?
 
 W świecie tworzenia stron i aplikacji internetowych często pojawiają się trzy kluczowe pojęcia: Front End, Back End i Full Stack. Choć wszystkie odnoszą się do programowania, opisują zupełnie różne obszary specjalizacji, zestawy umiejętności i zakresy odpowiedzialności. Zrozumienie tych różnic jest fundamentalne zarówno dla początkujących, którzy wybierają swoją ścieżkę kariery, jak i dla firm budujących zespoły deweloperskie.
@@ -74,7 +76,7 @@ Następnie otwórz ten projekt w wybranym edytorze kodu.
 
 Otwórz konsolę w głównym folderze projektu i zainstaluj wszystkie moduły
 ```bash
-bun run install
+bun install
 ```
 
 Należy też dodać moduł `axios`, który służy do wysyłania zapytań do serwera
@@ -112,7 +114,7 @@ const serverUrl = config.public.serverUrl
 try {
   const response = await axios.get(`${serverUrl}/api/hello/`)
 
-  console.log('Response from server:', response.json())
+  console.log('Response from server:', response.data)
 } catch (error) {
   console.error('Error fetching data from server:', error)
 }
@@ -250,10 +252,12 @@ Aby się upewnić że środowisko aktywowało się poprawnie, sprawdź czy na po
 
 FastAPI, jak sugeruje nazwa wyróżnia się szybkością odpowiedzi dzięki zintegrowanej asynchroniczności. Świetnie sprawdza się dzięki temu z nie relacyjnymi bazami danych *(NoSQL)*. W tym przykładzie pokażę jak stworzyć projekt FastAPI, połączyć go z MongoDB i przygotować strukturę projektu, aby w przyszłości łatwiej było ją rozwijać.
 
+Uwaga o sterowniku, bo właśnie tutaj większość starszych tutoriali o MongoDB wprowadzi cię w błąd: przez lata domyślnym sterownikiem asynchronicznym był `motor`. MongoDB uznało go za przestarzały w maju 2025, a wsparcie zakończyło się w maju 2026. Zamiennikiem jest **asynchroniczne API wbudowane bezpośrednio w PyMongo** — `AsyncMongoClient` z paczki `pymongo`. Migracja jest w większości mechaniczna (`AsyncIOMotorClient` staje się `AsyncMongoClient`, importy idą z `pymongo`), a przy okazji korzysta bezpośrednio z `asyncio` zamiast delegować pracę do puli wątków, więc opóźnienia i przepustowość też są lepsze.
+
 Aby ułatwić zarządanie modułami, polecam stworzyć plik *requirements.txt* w głównym folderze projektu i wpisać w niego wszystkie potrzebne moduły
 ```text
 fastapi[standard]
-motor
+pymongo
 python-dotenv
 ```
 
@@ -264,7 +268,7 @@ pip install -r requirements.txt
 
 Ewentualnie instalujemy wymagane moduły w konsoli
 ```bash
-pip install fastapi[standard] motor python-dotenv
+pip install fastapi[standard] pymongo python-dotenv
 ```
 
 W głównym folderze projektu, utwórz plik *main.py*. Stworzymy obiekt aplikacji, oraz dodamy *middleware*, żeby każdy klient mógł się połączyć z serwerem
@@ -366,17 +370,15 @@ Do pliku *database_init.py* wklejamy
 import os
 
 import dotenv
-from motor.motor_asyncio import (
-    AsyncIOMotorClient,
-    AsyncIOMotorCollection,
-    AsyncIOMotorDatabase,
-)
+from pymongo import AsyncMongoClient
+from pymongo.asynchronous.collection import Collection as AsyncCollection
+from pymongo.asynchronous.database import Database as AsyncDatabase
 
 dotenv.load_dotenv()
 
-mongodb_client: AsyncIOMotorClient
-mongodb_database: AsyncIOMotorDatabase
-collections: dict[str, AsyncIOMotorCollection]
+mongodb_client: AsyncMongoClient | None = None
+mongodb_database: AsyncDatabase | None = None
+collections: dict[str, AsyncCollection] = {}
 
 
 def add_collection(name: str):
@@ -386,7 +388,7 @@ def add_collection(name: str):
     collections[name] = mongodb_database[name]
 
 
-def get_collection(name: str) -> AsyncIOMotorCollection:
+def get_collection(name: str) -> AsyncCollection:
     if name not in collections:
         add_collection(name)
 
@@ -405,7 +407,7 @@ def init_database():
     global mongodb_client
     global mongodb_database
 
-    mongodb_client = AsyncIOMotorClient(database_host)
+    mongodb_client = AsyncMongoClient(database_host)
     mongodb_database = mongodb_client[database_name]
 
     return mongodb_client, mongodb_database
@@ -475,7 +477,7 @@ async def database_lifespan(app: fastapi.FastAPI):
 
     yield
 
-    mongodb_client.close()
+    await mongodb_client.close()
 
 
 app = fastapi.FastAPI(lifespan=database_lifespan)
@@ -550,7 +552,6 @@ Stwórzmy również plik *requirements.txt*, w którym będą przygotowane wszys
 ```text
 django
 django-cors-headers
-django-utils-six
 djangorestframework
 python-dotenv
 dj-database-url
@@ -563,7 +564,7 @@ pip install -r requirements.txt
 
 Ewentualnie instalujemy wymagane moduły w konsoli
 ```bash
-pip install django django-cors-headers django-utils-six djangorestframework python-dotenv dj-database-url
+pip install django django-cors-headers djangorestframework python-dotenv dj-database-url
 ```
 
 Najpierw zajmijmy się plikiem *settings.py*, w którym znajdują się najważniejsze ustawienia naszego projektu. Aby klient mógł połączyć się z naszym serwerem, trzeba zmienić lub dodać nowe wartości

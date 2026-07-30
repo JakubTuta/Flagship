@@ -4,8 +4,8 @@
     "pl": "Sztuczna inteligencja w programowaniu"
   },
   "description": {
-    "en": "Discover how AI tools like Claude Sonnet and GitHub Copilot are transforming software development and how to use them effectively in your daily workflow.",
-    "pl": "Odkryj, jak narzędzia AI takie jak Claude Sonnet i GitHub Copilot zmieniają tworzenie oprogramowania i jak efektywnie je wykorzystać w codziennej pracy."
+    "en": "How agentic AI tools like Claude Code and GitHub Copilot changed software development — matching the tool to the task, and where AI still gets you into trouble.",
+    "pl": "Jak agentowe narzędzia AI takie jak Claude Code i GitHub Copilot zmieniły tworzenie oprogramowania — dobór narzędzia do zadania i gdzie AI wciąż wpędza w kłopoty."
   },
   "image": "https://files.jtuta.cloud/public/portfolio/blogs/F9suRl48beNhvxbnqQ9uTch79BYHu0.png",
   "category": "ai-ml",
@@ -15,11 +15,13 @@
   "author": null,
   "links": [
     "https://claude.ai/",
-    "https://docs.anthropic.com/",
+    "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "https://code.claude.com/docs",
     "https://github.com/features/copilot",
+    "https://docs.github.com/en/copilot",
     "https://www.cursor.com/",
     "https://windsurf.com/editor",
-    "https://aws.amazon.com/q/"
+    "https://aws.amazon.com/q/developer/"
   ],
   "projects": [],
   "mainLanguage": "pl",

@@ -1,20 +1,24 @@
 {
-  "title": { "en": "Overview of artificial intelligence models", "pl": "Omówienie modeli sztucznej inteligencji" },
-  "description": {
-    "en": "An overview of the most important AI language models — GPT, Gemini, Claude, and open-source alternatives — with strengths, limitations, and use cases.",
-    "pl": "Przegląd najważniejszych modeli językowych AI — GPT, Gemini, Claude i alternatyw open-source — z mocnymi stronami, ograniczeniami i przypadkami użycia."
+  "title": {
+    "en": "The rise of AI language models: a 2017–2025 retrospective",
+    "pl": "Historia modeli językowych AI: retrospektywa 2017–2025"
   },
-  "image": null,
+  "description": {
+    "en": "How AI language models evolved from the 2017 Transformer paper through BERT, GPT-3 and ChatGPT to the 2025 model boom — and what each generation changed.",
+    "pl": "Jak modele językowe AI rozwijały się od pracy o Transformerze z 2017 przez BERT, GPT-3 i ChatGPT do boomu modeli w 2025 — i co zmieniła każda generacja."
+  },
+  "image": "https://files.jtuta.cloud/public/portfolio/blogs/ai-models-overview.png",
   "category": "ai-ml",
   "featured": true,
   "isPublished": true,
   "publishDate": "2025-06-09T22:50:42.867Z",
   "author": null,
   "links": [
-    "https://lmarena.ai/",
+    "https://arxiv.org/abs/1706.03762",
     "https://platform.openai.com/docs/models",
     "https://ai.google.dev/gemini-api/docs/models",
-    "https://docs.anthropic.com/en/docs/about-claude/models/overview",
+    "https://platform.claude.com/docs/en/about-claude/models/overview",
+    "https://lmarena.ai/",
     "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard#/"
   ],
   "projects": [],

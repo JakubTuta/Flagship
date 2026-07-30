@@ -1,10 +1,12 @@
+> **Uwaga o aktualności.** MCP zmienia się szybko: serwery są archiwizowane, ścieżki konfiguracji się zmieniają, a sama specyfikacja jest wciąż rewidowana. Ten artykuł powstał w listopadzie 2025, a ostatni przegląd miał miejsce w **lipcu 2026**. Koncepcje i porady dotyczące bezpieczeństwa trzymają się dobrze; konkretne nazwy serwerów, komendy instalacji i ścieżki w menu warto sprawdzić w oficjalnej dokumentacji z linków pod koniec artykułu.
+
 ## Rewolucja w pracy z AI: jak rozszerzyć możliwości modeli językowych
 
 Modele językowe, takie jak Claude czy ChatGPT, zrewolucjonizowały sposób, w jaki pracujemy z komputerem. Jednak mimo imponujących możliwości, te narzędzia mają istotne ograniczenie — są odizolowane od rzeczywistych danych i systemów, z których korzystamy na co dzień. Nie mogą same przeszukać Twojego dysku, zaktualizować bazy danych czy wejść w interakcję z API zewnętrznych serwisów. Przynajmniej do teraz.
 
 W listopadzie 2024 roku firma Anthropic zaprezentowała **Model Context Protocol (MCP)** — otwarty standard, który zmienia zasady gry. MCP działa jak uniwersalny interfejs, który pozwala modelom AI łączyć się z zewnętrznymi źródłami danych i narzędziami w sposób standaryzowany i bezpieczny. To tak, jakby dać swojemu asystentowi AI prawdziwe ręce, którymi może wykonywać konkretne zadania.
 
-Już w marcu 2025 roku OpenAI oficjalnie przyjął MCP do swojego ekosystemu, a Google DeepMind ogłosił wsparcie dla MCP w nadchodzących wersjach Gemini. Dziś MCP staje się standardem branżowym — jego adopcja przez największych graczy rynku AI potwierdza, że to nie chwilowy trend, ale przyszłość interakcji z inteligentnymi asystentami.
+Adopcja była nietypowo szybka dla standardu. OpenAI oficjalnie przyjęło MCP do swojego ekosystemu w marcu 2025, Google DeepMind zadeklarowało wsparcie miesiąc później, a pod koniec 2025 GitHub posunął się do wycofania własnych, własnościowych Copilot Extensions na jego rzecz. To ostatnie jest najmocniejszym dostępnym sygnałem: duża platforma usuwa swój konkurencyjny system, zamiast go bronić. MCP nie jest już inicjatywą Anthropic — to wtyczka całej branży.
 
 W tym artykule pokażę, czym są serwery MCP, dlaczego warto z nich korzystać oraz jak je skonfigurować w najpopularniejszych narzędziach AI. Przedstawię również najciekawsze serwery dla programistów i użytkowników nietechnicznych.
 
@@ -19,6 +21,8 @@ Przed pojawieniem się MCP, każda integracja AI z zewnętrznym narzędziem wyma
 MCP rozwiązuje ten problem poprzez stworzenie uniwersalnego standardu. Teraz wystarczy raz zaimplementować **serwer MCP** dla danego narzędzia, a wszystkie modele AI wspierające ten protokół mogą z niego korzystać. Problem N×M zamienia się w problem N+M — dramatyczna redukcja złożoności.
 
 ### Jak to działa w praktyce?
+
+![Diagram serwera MCP pośredniczącego między modelem AI a zewnętrznymi zasobami, takimi jak kod i dokumentacja](https://files.jtuta.cloud/public/portfolio/blogs/UGHfFDj5q1hhIccwoBiU3Lul1irX1f.jpg)
 
 Serwery MCP to lekkie programy, które działają jako *mostki* pomiędzy modelem AI a zewnętrznym źródłem danych lub narzędziem. Mogą być uruchamiane lokalnie na Twoim komputerze *(dla dostępu do plików, baz danych czy aplikacji)* lub zdalnie w chmurze *(dla usług internetowych)*.
 
@@ -171,14 +175,22 @@ Cursor, edytor kodu oparty na VS Code z wbudowanym AI, wspiera MCP natywnie. Kon
 }
 ```
 
-**Cline (dawniej Claude Code)**
+**Claude Code**
 
-Narzędzie konsolowe dla Linuxa, macOS i Windows *(przez WSL)*. Instalacja przez CLI:
+Własny agent Anthropic — narzędzie terminalowe, które jest też dostępne jako aplikacja desktopowa na macOS i Windows, aplikacja webowa oraz rozszerzenia do VS Code i IDE JetBrains. Na Windowsie natywny instalator nie potrzebuje ani WSL, ani Node.js. Serwery MCP dodaje się z linii komend:
 
 ```bash
-npm install -g @anthropic-ai/cline
-cline mcp add github https://github.com/mcp-server-url
+claude mcp add --transport http context7 https://mcp.context7.com/mcp
+claude mcp list
 ```
+
+**GitHub Copilot**
+
+Wart osobnej wzmianki, bo jest najwyraźniejszym znakiem, że MCP wygrało jako standard: GitHub **wycofał własnościowe Copilot Extensions pod koniec 2025 i zastąpił je MCP**. Każdy serwer MCP działa dziś jako integracja z Copilotem, a wsparcie MCP jest ogólnie dostępne w VS Code, Visual Studio, IDE JetBrains, Eclipse i Xcode.
+
+**Cline**
+
+Popularne otwartoźródłowe rozszerzenie agentowe do VS Code z pełnym wsparciem MCP — potrafi nawet samo zainstalować i skonfigurować serwery MCP na życzenie. To osobny projekt społecznościowy, nie narzędzie Anthropic.
 
 **Windsurf i Zed**
 
@@ -605,29 +617,27 @@ Podatność wykryta w lipcu 2025, która mogła eksponować serwery MCP w sieci 
 6. **Audytuj logi**: Monitoruj, jakie akcje wykonuje AI przez serwery MCP
 7. **Izolacja środowiska**: Rozważ uruchamianie serwerów MCP w kontenerach Docker dla dodatkowej warstwy bezpieczeństwa
 
-## Przyszłość Model Context Protocol
+## Co się od tego czasu stało (stan na lipiec 2026)
 
-MCP rozwija się w zawrotnym tempie. Roadmapa na listopad 2025 pokazuje ekscytujące kierunki rozwoju:
+Ta sekcja pierwotnie wymieniała roadmapę z listopada 2025 jako plany na przyszłość. Większość z niej została już dostarczona, co jest przydatnym sprawdzeniem, jak szybko rusza się ten ekosystem — więc poniżej ta sama lista, uzupełniona o to, co faktycznie się stało.
 
-### Operacje asynchroniczne
+### Odkrywanie serwerów: dostarczone
 
-Obecnie MCP jest głównie synchroniczny. Wkrótce serwery będą mogły uruchamiać długotrwałe zadania w tle, informując model o ich statusie.
+Publiczny **MCP Registry** wyszedł z fazy preview. Obok niego Google wypuściło **Agent Registry** w Google Cloud jako ogólnie dostępny katalog do odkrywania i rejestrowania zarówno agentów, jak i serwerów MCP. Serwery mogą ogłaszać swoje możliwości przez adresy `.well-known`, co właśnie umożliwia automatyczne katalogowanie.
 
-### MCP Registry w produkcji
+W praktyce: dziś rzadziej pisze się konfigurację JSON ręcznie, a częściej instaluje z katalogu.
 
-Publiczny rejestr serwerów MCP, który ułatwi odkrywanie i instalowanie nowych integracji. Obecnie w fazie preview, planowane GA w najbliższych miesiącach.
+### Skalowanie protokołu: dostarczone i sporo przepisane
 
-### Automatyczne wykrywanie serwerów
+Specyfikacja dostała największą rewizję od premiery, przechodząc na **bezstanowy rdzeń działający na zwykłej infrastrukturze HTTP**. Brzmi to sucho, ale to właśnie ta zmiana pozwala wdrażać serwery MCP jak każdy inny serwis webowy — za load balancerem, skalowane horyzontalnie, bez własnej obsługi sesji. Jeśli piszesz serwer, a nie tylko z niego korzystasz, czytaj aktualną specyfikację, a nie tutorial z 2025 roku; tu różnice są największe.
 
-Serwery będą mogły ogłaszać swoje możliwości przez `.well-known URLs`, co umożliwi automatyczne katalogowanie przez registry.
+### Wsparcie w Gemini: dostarczone
 
-### Skalowanie horyzontalne
+Deklaracja Google zamieniła się w gotowy produkt. Usługi Google Cloud są stopniowo wystawiane przez MCP za spójnym endpointem, a **Gemini CLI** działa jako standardowy klient MCP — więc protokół faktycznie spina dziś narzędzia Anthropic, OpenAI, Google i Microsoftu.
 
-Lepsze wsparcie dla deploymentu serwerów MCP w środowiskach produkcyjnych z load balancingiem i zarządzaniem sesjami.
+### Wniosek wart zapamiętania
 
-### Wsparcie w Gemini
-
-Demis Hassabis, CEO Google DeepMind, potwierdził w kwietniu 2025, że nadchodzące wersje Gemini będą wspierać MCP natywnie.
+Zwróć uwagę, jak wiele z powyższego jeszcze kilka miesięcy wcześniej było opisywane jako „już wkrótce". Jeśli czytasz przewodnik po MCP — również ten — sprawdź najpierw datę publikacji. Koncepcje są stabilne od premiery; instalacja i infrastruktura nie.
 
 ## Kluczowe zasoby i dokumentacja
 

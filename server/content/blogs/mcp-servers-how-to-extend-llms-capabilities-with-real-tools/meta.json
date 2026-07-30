@@ -13,8 +13,15 @@
   "isPublished": true,
   "publishDate": "2025-11-30T23:21:21.402Z",
   "author": null,
-  "links": [],
+  "links": [
+    "https://modelcontextprotocol.io/",
+    "https://github.com/modelcontextprotocol/servers",
+    "https://github.com/modelcontextprotocol/registry",
+    "https://www.anthropic.com/news/model-context-protocol",
+    "https://code.claude.com/docs/en/mcp",
+    "https://docs.github.com/en/copilot/customizing-copilot/extending-copilot-chat-with-mcp"
+  ],
   "projects": [],
-  "mainLanguage": null,
+  "mainLanguage": "pl",
   "viewCount": 2
 }

@@ -13,7 +13,14 @@
   "isPublished": true,
   "publishDate": "2025-06-15T20:40:39.257Z",
   "author": null,
-  "links": [],
+  "links": [
+    "https://nuxt.com/docs",
+    "https://fastapi.tiangolo.com/",
+    "https://docs.djangoproject.com/en/stable/",
+    "https://www.django-rest-framework.org/",
+    "https://www.mongodb.com/docs/languages/python/pymongo-driver/current/reference/migration/",
+    "https://bun.com/docs"
+  ],
   "projects": [],
   "mainLanguage": "pl",
   "viewCount": 1

@@ -1,3 +1,5 @@
+> **Uwaga o wersjach.** Opublikowano w lipcu 2025, ostatni przegląd w **lipcu 2026**. Koncepcje Dockera — warstwy, cache, multi-stage builds, użytkownicy non-root — są stabilne od lat i to one są tu prawdziwą treścią. Tagi obrazów bazowych już nie: `node:22` i `python:3.13` są aktualne w momencie przeglądu, ale zanim je przypniesz, sprawdź aktualne wspierane wydanie na [Docker Hub](https://hub.docker.com/). Z zasady wybieraj obraz bazowy, który jest wciąż objęty aktywnym wsparciem bezpieczeństwa, a nie ten, który akurat wymienia tutorial.
+
 ## Wprowadzenie do Konteneryzacji i Dockera: Od Pomysłu do Praktyki
 
 Rozpoczęcie pracy z Dockerem i konteneryzacją może na początku wydawać się trudne i przytłaczające. W tym artykule przybliżę Ci podstawowe pojęcia związane z konteneryzacją oraz pokażę przykłady kontenerów dla aplikacji Full Stack wraz z najlepszymi praktykami.
@@ -51,8 +53,8 @@ Dobrze napisany *Dockerfile* to klucz do stworzenia lekkiego, bezpiecznego i wyd
 Obrazy możemy sprawdzić, porównać i wybrać na [Docker Hub](https://hub.docker.com/).
 
 **Rodzaje obrazów bazowych:**
-- **Oficjalne obrazy** (np. `node:18`, `python:3.11`) – utrzymane przez Docker Hub, regularnie aktualizowane.
-- **Obrazy *Alpine*** (np. `node:18-alpine`) – minimalistyczne, oparte na *Alpine Linux*, bardzo lekkie (~5MB).
+- **Oficjalne obrazy** (np. `node:22`, `python:3.11`) – utrzymane przez Docker Hub, regularnie aktualizowane.
+- **Obrazy *Alpine*** (np. `node:22-alpine`) – minimalistyczne, oparte na *Alpine Linux*, bardzo lekkie (~5MB).
 - **Obrazy *distroless*** – zawierają tylko niezbędne biblioteki do uruchomienia aplikacji, bez powłoki systemowej.
 
 Generalną zasadą wybierania obrazów podstawowych jest używanie najmniejszych możliwych obrazów, chyba że brak wymaganych bibliotek powoduje błędy w aplikacji.
@@ -60,7 +62,7 @@ Generalną zasadą wybierania obrazów podstawowych jest używanie najmniejszych
 ```dockerfile
 # Good choice - official, lightweight Alpine image
 # Dobry wybór - oficjalny, lekki obraz Alpine
-FROM node:18-alpine
+FROM node:22-alpine
 # Size: ~110MB / Rozmiar: ~110MB
 
 # Avoid - too heavy image with full Ubuntu
@@ -118,7 +120,7 @@ RUN rm -rf /var/lib/apt/lists/*
 **Strategia *cache-friendly*:** Umieszczaj instrukcje, które rzadko się zmianiają, na początku pliku. Kod aplikacji, który zmienia się najczęściej umieszczaj na końcu.
 
 ```dockerfile
-FROM node:18-alpine
+FROM node:22-alpine
 
 # These files change rarely - good for cache
 # Te pliki zmieniają się rzadko - dobre dla cache
@@ -206,7 +208,7 @@ USER nextjs
 ```dockerfile
 # Stage 1: Building (large image with dev tools)
 # Etap 1: Budowanie (duży obraz z narzędziami)
-FROM node:18 AS builder
+FROM node:22 AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm install
@@ -216,14 +218,18 @@ RUN npm run build
 
 # Stage 2: Production (lightweight image)
 # Etap 2: Produkcja (lekki obraz)
-FROM node:18-alpine AS runner
+FROM node:22-alpine AS runner
 WORKDIR /app
 # Copy only build results / Kopiujemy tylko wyniki budowania
 COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
 COPY package*.json ./
+# Install PRODUCTION dependencies only - dev tools stay out of the final image
+# Instalujemy TYLKO zależności produkcyjne - narzędzia dev nie trafiają do obrazu
+RUN npm ci --omit=dev && npm cache clean --force
 # Final image: ~150MB / Końcowy obraz: ~150MB
 ```
+
+> **Częsta pułapka.** Kusi, by zamiast reinstalacji napisać `COPY --from=builder /app/node_modules ./node_modules`. To zadziała, ale przeciągnie do obrazu produkcyjnego wszystkie *devDependencies* — TypeScript, test runnery, bundlery, lintery — co niweczy sens multi-stage buildu. Zainstaluj ponownie przez `npm ci --omit=dev` (albo kopiuj z osobnego etapu zawierającego tylko zależności), żeby obraz runtime zawierał wyłącznie to, co faktycznie potrzebne do uruchomienia. `npm ci` zamiast `npm install` dodatkowo gwarantuje, że build zgadza się z twoim lockfile'em.
 
 **Inne techniki optymalizacji rozmiaru**
 
@@ -240,7 +246,7 @@ RUN apt-get update && \
 
 # Use specific versions for reproducibility
 # Używanie konkretnych wersji dla powtarzalności
-FROM node:18.17.0-alpine3.18
+FROM node:22.12.0-alpine3.20
 ```
 
 ### Przykład kompleksowego Dockerfile dla aplikacji Python i Node
@@ -319,7 +325,7 @@ RUN apk add --no-cache \
     gcc \
     musl-dev \
     libffi-dev \
-    postgresql-dev \
+    libpq-dev \
     && rm -rf /var/cache/apk/*
 
 # Set working directory / Ustawienie katalogu roboczego

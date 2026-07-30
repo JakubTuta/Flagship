@@ -1,143 +1,130 @@
-## Where did artificial intelligence come from?
+> **This is a historical article.** It traces how AI language models developed from 2017 up to the end of 2025, and it is deliberately written in the past tense. Model names, versions, context windows, and pricing change every few weeks — nothing here should be read as advice about which model to use today. For current models, always go to the vendor's own documentation, linked at the end of this article. Last reviewed: July 2026.
 
-Artificial intelligence is today one of the fastest-growing fields of technology. Just a few years ago, few people knew exactly what AI was, and even fewer were interested in how it works. Meanwhile, this topic has already penetrated a significant portion of other industries, and in the future, likely also into our daily lives.
+## Why look backwards at all?
 
-Although the concept of "artificial intelligence" itself appeared in the 1950s, the real breakthrough happened only recently – with the emergence of the so-called Large Language Models (LLM). The year 2018 brought two key events: Google presented the BERT model, which perfectly understood natural language, and OpenAI began working on its flagship series of GPT models, specializing in generating human-like text.
+Artificial intelligence is one of the fastest-moving fields in technology, and that speed has a side effect: almost everything written about "the best model" is wrong within months. What does *not* go stale is the shape of the story — which ideas actually moved the field forward, and why.
 
-However, it was GPT-2 from 2019 that showed that larger models, powered by vast datasets, can achieve increasingly better results. The real revolution, however, proved to be GPT-3 – a model that not only impressed with its scale but also enabled learning new tasks based on user commands.
+That is what this article is for. Instead of comparing today's models, it walks through the generations that got us here, what each one changed, and which of those changes turned out to be permanent. If you are trying to understand *why* modern models behave the way they do, this history is more useful than any benchmark table.
 
-In 2022, ChatGPT was released – an interface based on GPT-3 and GPT-3.5, which enabled conversation with artificial intelligence in a free, easy-to-use chat interface. It was then that artificial intelligence reached a mass audience for the first time. Millions of people started using ChatGPT for writing texts, coding, language learning, or problem-solving.
+## The Transformer moment (2017)
 
-Currently, hundreds of language models are available on the market, developed by companies such as Anthropic, Meta, Mistral, DeepSeek, Alibaba, and Google. Despite this, OpenAI and the GPT series still set the direction for the entire industry's development.
+The term "artificial intelligence" dates back to the 1950s, but the architecture behind every modern language model arrived in a single paper.
 
-Given the current number of available models, choosing the right tool for our task is becoming increasingly important. In this article, I will focus on LLM models, chatbots, and text analysis.
+In 2017, a team of Google researchers published *"Attention Is All You Need"*, introducing the **Transformer** architecture. Its key idea was the attention mechanism: instead of processing text strictly in sequence, the model learns which parts of the input matter most for each part of the output, and it can do that for the whole input in parallel.
 
-## Most important models
+Two consequences followed, and both mattered enormously:
 
-### OpenAI GPT and "o" Models
+- **Training could be parallelized**, which meant it could scale with hardware in a way earlier recurrent architectures could not.
+- **Long-range context became tractable**, so models could relate words far apart in a document.
 
-GPT models are the most recognizable and influential artificial intelligence tools that have largely defined the current landscape of generative AI. The latest ones are **omnimodal**, meaning they can process text, images, sound, and even video – all within a single system.
+Every model family in this article — BERT, GPT, Claude, Gemini, Llama — is built on that foundation. If you read one paper from this era, read that one.
 
-**Currently, models are divided into 2 main series**
-1. GPT series (currently GPT-4.1) are versatile general-purpose models. They are regularly improved and trained on vast datasets, and are excellent for conversations, translations, text summaries, and content creation.
-2. The "o" series (e.g., o4-mini, o3) is a new generation of models designed for deep reasoning. They can analyze complex problems, break them down into parts, and independently assess the correctness of their own answers. They can be described as "thinking" models – they work slower but more precisely.
+## 2018–2019: BERT, GPT-2, and the scaling hypothesis
 
-**Key differences**
-1. GPT
-1.1. Purpose – a universal and "conversational" model, designed to generate fluent, creative, and natural responses. It focuses on intuitive interaction with humans and understanding user intent.
-1.2. Thinking process – it relies on patterns learned during training. It generates responses quickly and coherently but can sometimes "hallucinate", i.e., create information that sounds true but is incorrect.
-1.3. Availability – available in both the free ChatGPT plan and via API.
-2. "o"
-2.1. Purpose – a model for tasks requiring precision, logic, and deeper thought. Excellent for programming, mathematics, learning, and analysis, where consistency and correctness of reasoning are key.
-2.2. Thinking process – it uses the "chain-of-thought" reasoning technique – it analyzes the problem step by step, generates different variants, verifies them internally, and only then responds. This makes it significantly more accurate.
-2.3. Availability – currently available only in paid plans (from $20 per month).
+2018 brought two developments that split the field into two useful directions.
 
-**What distinguishes these models?**
-- Naturalness – GPT models perfectly understand natural language and user intent.
-- Creativity – they are excellent for content creation: stories, scripts, emails, and even poetry.
-- Huge context window – GPT-4.1 supports over 1 million tokens, and "o" models up to 200 thousand, which allows for the analysis of very extensive documents, books, and other input data.
+**Google's BERT** was designed to *understand* text. It read input in both directions at once, which made it excellent for classification, search ranking, and question answering. It was quietly one of the most commercially deployed models of its era — it went into Google Search.
 
-**Limitations**
-- GPT – great for conversations and writing, but less precise in analysis. They can invent data or misunderstand questions.
-- "o" models – significantly more accurate, but not available in the free plan.
-- Knowledge from 2024 – current models have a "knowledge cutoff" in January 2024, meaning they lack information about the latest events. However, some of them can use the internet, which can be helpful but is not always reliable
+**OpenAI's GPT series** went the other way: it was designed to *generate* text, predicting one token at a time. That framing seemed more limited at first, and turned out to be far more general.
 
-**Summary**
-- The GPT series initiated the era of generative artificial intelligence and remains its symbol.
-- Models are trained on gigantic datasets, which requires enormous computational resources and energy.
-- GPT models are "conversational", intuitive, and creative tools – ideal for the everyday user.
-- The "o" series initiated a new wave of AI – models that understand, analyze, and improve themselves.
-- The choice depends on needs: for casual conversations and writing – GPT; for complex analyses – "o" models.
+Then in 2019, **GPT-2** demonstrated something uncomfortable and important: making the same architecture bigger, with more data, produced better results across tasks nobody had specifically trained it for. This became known as the scaling hypothesis, and it set the industry's direction for the next five years.
 
-### Google Gemini
+## 2020–2022: GPT-3 and the ChatGPT moment
 
-Gemini is Google's answer to OpenAI (GPT) and Anthropic (Claude) models – created with native multimodality and deep integration with Google services such as YouTube, Search, and Workspace in mind.
+**GPT-3** (2020) was the point where scale stopped being an academic curiosity. At 175 billion parameters, it could perform tasks from a plain description and a couple of examples in the prompt — no retraining required. That capability, *in-context learning*, is the reason prompting became a skill at all.
 
-Although the Gemini model series debuted only in December 2023 (version 1.0), the revolution itself, on which today's LLMs are based, began much earlier – at Google. In 2017, a team of researchers from the company published the groundbreaking paper *"Attention is All You Need"*, in which the **Transformer** architecture was presented for the first time. It was this architecture that became the foundation for models like BERT, GPT, Claude, and – indeed – Gemini.
+But GPT-3 was an API for developers. Most people never touched it.
 
-Unlike GPT, which started as a text model, Gemini was designed from the outset as a multimodal model. This means it not only understands but also combines different data types – text, image, sound, and video – into one cohesive analysis.
+The change came in **November 2022 with ChatGPT** — a chat interface built on GPT-3.5. The underlying capability was not radically new; the *packaging* was. Putting a text box in front of the model took AI from a research topic to something hundreds of millions of people used for writing, coding, learning languages, and everyday problem-solving. It remains the clearest example in recent tech history of interface mattering as much as capability.
 
-<img src="https://firebasestorage.googleapis.com/v0/b/flagship-8de31.firebasestorage.app/o/blogs%2FQytUFpb68boQeP4LyNkIOoO7b4nqyj?alt=media&token=3b0fa48f-ff0f-4723-9b49-1a8a8745c37a">
-*Comparison of the latest Gemini 2.5 Pro model with other flagship models on the LMArena website*
+Two techniques from this period are worth knowing because they still shape model behaviour:
 
-**The latest Gemini 2.5 model was created in 2 versions**
-1. Pro - the most powerful version of the model, focused on response accuracy and state-of-the-art performance
-2. Flash - incredibly fast, offering the most balanced capabilities
+- **Instruction tuning** — training the model to follow instructions rather than merely continue text.
+- **RLHF** *(Reinforcement Learning from Human Feedback)* — using human preference ratings to shape which answers the model favours. This is why models are helpful and polite by default, and also why they sometimes agree with you too readily.
 
-**What distinguishes these models?**
-- Huge context window – already from version 1.0, Gemini models offer an impressive context window – up to 1,048,576 tokens, which allows for analyzing tens of thousands of lines of code, entire books, and even hours of video recordings. This is an ideal solution for complex analyses and summaries of long content
-- **Mixture-of-Experts (MoE)** architecture – instead of running the entire model every time, *MoE* selects only a few specialized "experts" for a given query. The result is greater efficiency and faster responses with the same (or greater) precision
-- Response speed – thanks to the new architecture, Gemini models significantly outperform other flagship models
-- Access to the latest data – Gemini 2.5 has a knowledge cutoff in January 2025 and additionally integrates with Google Search, giving it access to up-to-date information – which distinguishes it from many competing models
-- Multimodality from the ground up - Gemini understands text, images, sound, and video, making it one of the most versatile models publicly available
-- Integrated YouTube – it is the only model that allows live analysis of YouTube videos from a pasted link
-- Deep reasoning – New versions (especially **Gemini 2.0 Flash Thinking and 2.5 Pro**) offer significantly better reasoning for complex instructions and improved logical and mathematical inference
+## 2023–2025: the model boom
 
-**Limitations**
-- Hallucinations – like any LLM, Gemini can sometimes generate false information, although Google is constantly working to reduce this phenomenon in the latest versions.
-- Lack of specialization – the model is very versatile, but as a result, it is rarely the best in one specific field (e.g., coding or science).
-- Excessive caution – for safety reasons, Gemini can be too restrictive and may refuse to answer even harmless questions if it deems them potentially risky.
+After ChatGPT, the field went from a handful of serious labs to a crowded market. This is the period where the "which model should I use?" question became genuinely hard — and it is also the period whose specifics have aged the fastest.
 
-### Anthropic Claude
+### OpenAI: GPT and the reasoning models
 
-Claude Sonnet is one of the most important new generation language models, developed by Anthropic – a startup founded in 2021 by former leading OpenAI researchers who decided to focus on safety, ethics, and transparency in creating artificial intelligence.
+OpenAI spent this period doing two things in parallel.
 
-The first Claude models appeared in 2023, and they were distinguished by an approach called **"Constitutional AI"**. Instead of relying solely on human evaluations (like *RLHF*), Claude operates based on a set of built-in principles – a "constitution" that guides it when generating responses. This approach was intended to minimize the risk of unethical or harmful answers without sacrificing quality.
+The **GPT line** became multimodal — first images, later audio and video — and grew steadily larger context windows. These were the generalists: fluent, fast, good at writing and conversation.
 
-**Claude models are divided into 3 variants**
-1. Haiku – the fastest and lightest, ideal for customer service or chatbots.
-2. Sonnet – a golden mean between power and speed, available for free on Claude.ai.
-3. Opus – the top model for the most demanding tasks (available in a paid version).
+The **"o" series** (o1, o3, o4-mini) was the more interesting departure. These were *reasoning* models: instead of answering immediately, they generated an internal chain of thought, explored alternatives, and checked their own work before responding. They were slower and more expensive, and substantially better at mathematics, programming, and multi-step logic.
 
-**What distinguishes these models?**
-- Safety – Claude was designed with alignment with human values in mind. Its built-in "constitution" means the model is less likely to generate controversial or false content.
-- Advanced reasoning and analysis – Claude models are excellent at handling logical tasks, data analysis, document summarization, and understanding charts. Claude 4 Sonnet and Opus, in particular, are considered leaders in this field.
-- Proficiency in programming – Claude Sonnet 4 is currently considered one of the best models for coding – it outperforms competitors in tests such as HumanEval and SWE-Bench.
-- "Artifacts" feature – in the Claude.ai application, the model can generate and edit code or documents in a special panel next to the chat – a great tool for creative and iterative work.
+That split — fast generalist versus deliberate reasoner — was the defining architectural debate of the era. It has since been resolved in an interesting way: rather than shipping two separate model lines, vendors folded reasoning into single models that decide *how much* to think based on the difficulty of the request.
 
-**Limitations**
-- Smaller context window – only 200,000 tokens, which may be insufficient for analyzing large video files, books, or code repositories (for comparison: Gemini and GPT-4.1 have over 1 million tokens).
-- Limited multimodality – currently, Claude only supports text and images – without audio and video, which are already appearing in competing models
-- No search engine – Claude has no internet integration – after the data cutoff date, it does not know about the latest events.
-- Less creativity in some tasks – users indicate that in tasks requiring significant creativity, GPT models can sometimes offer more diverse and original responses.
-- Caution vs. creativity – thanks to ethical safeguards, Claude rarely generates risky content, but it can be too restrictive in tasks requiring role-playing or creating controversial characters.
-- "Dry" responses – compared to more creative models like GPT, responses can be more formal, factual, and less original.
+### Google Gemini: multimodality and context length
 
-### Other important models
+Gemini launched in December 2023, and Google leaned on two advantages.
 
-It's also worth mentioning other models, besides the "Big Three"
-1. Meta Llama – very popular *open-source* models that compete with commercial solutions.
-2. Mistral AI – the largest European competitor to the main players.
-3. DeepSeek – a popular Chinese *open-source* model that took a very innovative approach to training and can compete with the largest companies in the world.
+The first was **native multimodality**. Where GPT had text models that later gained vision, Gemini was trained from the start on text, images, audio, and video together — so combining them in a single analysis was natural rather than bolted on.
 
-## Use cases
+The second was **context window size**. Gemini pushed to roughly a million tokens well before competitors, which made "paste the entire codebase" or "analyse this whole book" a realistic workflow instead of an exercise in chunking.
 
-In the world of artificial intelligence, there is no single "best" model – everything depends on what you need. In 2025, we are dealing with specialized systems, each designed with specific applications in mind.
+Google also popularised **Mixture-of-Experts (MoE)** in mainstream models: rather than activating the whole network for every token, MoE routes each request through a subset of specialised sub-networks. The practical effect is a model with a large total parameter count that costs much less to run than that count suggests. MoE is now near-universal at the frontier.
 
-Some models are excellent for creative tasks, while others are indispensable for data analysis or precise coding. Therefore, choosing the right tool is a crucial decision that can significantly increase the effectiveness of work, learning, or creativity.
+![Comparison of the Gemini 2.5 Pro model against other flagship models on the LMArena leaderboard, as it stood in 2025](https://files.jtuta.cloud/public/portfolio/blogs/QytUFpb68boQeP4LyNkIOoO7b4nqyj.gif)
 
-To help you make an informed choice, I have prepared a brief comparison of the most important models:
+*A period artifact: the LMArena leaderboard as it looked in 2025. Every model in this screenshot has since been superseded — which is precisely the point about benchmark snapshots.*
 
-1. GPT
-1.1. Strengths – creativity, text writing, language learning, dialogues, idea generation
-1.2. Ideal for – copywriters, teachers, students, people looking for inspiration
-1.3. Differentiator – excellent at creating unique content and conducting natural conversations
-2. Gemini
-2.1. Strengths – huge context window (over 1M tokens), Google integration, YouTube video analysis, access to the latest information
-2.2. Ideal for – researchers, analysts, students, translators, people working with large documents
-2.3. Differentiator – the most versatile model – excels in both text and multimedia analysis
-3. Claude
-3.1. Strengths – data analysis, programming, mathematics, content safety
-3.2. Ideal for – programmers, scientists, researchers, companies valuing ethical AI
-3.3. Differentiator – precise reasoning, fewer errors, an approach aligned with human values
-4. DeepSeek
-4.1. Strengths – openness, low cost, good support for coding
-4.2. Ideal for – developers, startups, small companies, open source projects
-4.3. Differentiator – one of the best open-source models with access to a powerful API at a significantly lower cost than commercial counterparts
+### Anthropic Claude: safety as an architecture choice
 
-## Summary
+Anthropic was founded in 2021 by former OpenAI researchers, and its models arrived in 2023 with a distinct training approach: **Constitutional AI**.
 
-- Genesis of AI – The article presents the evolution of artificial intelligence from its beginnings, through the groundbreaking Transformer architecture (2017), up to the explosion in popularity thanks to ChatGPT (2022).
-- Main Players – Three leading model families were analyzed: GPT from OpenAI (known for creativity and multimodality), Gemini from Google (distinguished by a huge context window and integration with Google services), and Claude from Anthropic (focused on safety, ethics, and precise reasoning).
-- Specialized Models – It was pointed out that besides the "big three", there are important open-source models such as Llama, Mistral, and DeepSeek, which offer competitive capabilities at lower costs.
-- There is no single "best" model – The main conclusion is that choosing the right AI tool depends on the specific task. GPT is ideal for content creation, Gemini for analyzing large datasets and multimedia, and Claude for precise coding and tasks requiring logic.
+Rather than relying only on human preference ratings, Claude was trained against an explicit written set of principles — a "constitution" — that it used to critique and revise its own outputs. The goal was to reduce harmful or dishonest answers without needing a human to label every possible failure.
+
+The Claude line settled into a three-tier naming scheme that has proven durable: **Haiku** (fast and cheap), **Sonnet** (the balanced workhorse), and **Opus** (the most capable). Through 2024–2025 Claude built a specific reputation among developers for code generation and for following long, detailed instructions carefully — which is how it ended up embedded in a lot of developer tooling.
+
+### Open-source models: the pressure from below
+
+The most underrated development of this period was open-weight models becoming genuinely competitive.
+
+- **Meta's Llama** made capable open weights normal, and seeded an enormous ecosystem of fine-tunes and local-inference tooling.
+- **Mistral AI** established that a European lab could compete at the frontier, with an emphasis on small models that punched above their weight.
+- **DeepSeek** was the shock of the period: a Chinese lab producing frontier-adjacent reasoning models at a fraction of the expected training cost, released under a permissive licence.
+- **Qwen** (Alibaba) shipped broad, multilingual, permissively licensed families that became a default starting point for a lot of self-hosted work.
+
+The strategic effect mattered more than any single model. Open weights put a ceiling on what closed vendors could charge for mid-tier capability, and made self-hosting a real option for teams with privacy, cost, or latency constraints.
+
+## What actually changed between generations
+
+Strip away the version numbers and the same handful of shifts explain most of the progress:
+
+| Shift | What it changed |
+|---|---|
+| **Transformer + attention** (2017) | Made training parallelizable and long context tractable — the foundation for everything after |
+| **Scaling** (2019–2020) | Bigger models on more data got better at tasks they were never trained for |
+| **Instruction tuning + RLHF** (2022) | Turned text predictors into assistants that follow instructions |
+| **Chat interfaces** (2022) | Took AI from an API to a mass-market product |
+| **Multimodality** (2023–2024) | One model handling text, images, audio, and video instead of separate specialised models |
+| **Long context** (2024) | Whole repositories and books as input, rather than carefully chunked excerpts |
+| **Mixture-of-Experts** (2024–2025) | Large total capacity at a fraction of the inference cost |
+| **Reasoning / thinking models** (2024–2025) | Models that spend compute deliberating before answering — a large gain on maths, code, and logic |
+| **Tool use and agents** (2025) | Models that call external tools and act, instead of only producing text |
+
+Those are the durable lessons. Notice that none of them is a model name.
+
+## Where things stand now (July 2026)
+
+Briefly, and with the explicit warning that this section will be out of date before most other parts of this article:
+
+- **OpenAI** ships the **GPT-5.6** family, split into capability tiers rather than a separate reasoning line. The older "o" series is being retired.
+- **Google** ships **Gemini 3.x**, with Gemini 4 reported to be in pre-training.
+- **Anthropic** ships the **Claude 5** family — Opus, Sonnet, and Haiku tiers, with reasoning built in rather than exposed as a separate model.
+- **Open-weight models** from Qwen, DeepSeek, GLM, Llama, and Mistral remain competitive for a wide range of work, increasingly under permissive MIT or Apache-2.0 licences.
+
+The clearest structural trend since 2025 is that the "reasoning model versus chat model" distinction has collapsed. Modern models decide internally how much deliberation a request deserves, which removes a choice developers used to have to make by hand.
+
+## How to use a history like this
+
+If you came here looking for a model recommendation, the honest answer is that no article can give you one that stays correct. What you can do instead:
+
+1. **Check the vendor's own model documentation.** It is the only source updated on the same day as the models. All three are linked below.
+2. **Compare on your own task, not on a leaderboard.** Public benchmarks are a weak proxy for whether a model handles *your* prompts, your domain, and your edge cases.
+3. **Assume the tier names outlast the version numbers.** "Fast and cheap / balanced / most capable" has been a stable shape across vendors for years, even as the models behind those labels change constantly.
+4. **Watch for the shifts, not the releases.** The table above took nine years to fill in. Individual model launches matter much less than the structural changes they occasionally represent.
+
+The models in this article are all obsolete. The reasons they mattered are not.

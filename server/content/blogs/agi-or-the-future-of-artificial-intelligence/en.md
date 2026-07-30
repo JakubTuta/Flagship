@@ -1,3 +1,5 @@
+> **Note on scope.** Published July 2025, last reviewed **July 2026**. AGI is a genuinely open question, and this article is about concepts rather than products — that part ages well. Where it describes what *current* models can and cannot do, treat it as a snapshot: capabilities have moved since, and any specific model named here has already been superseded.
+
 ## What is Artificial General Intelligence (AGI)?
 
 The development of modern *LLM* (*Large Language Model*) models aims to reach a level where artificial intelligence matches human intelligence, and eventually even surpasses it. **Artificial General Intelligence**, or ***AGI*** (*Artificial General Intelligence*) for short, is a hypothetical type of artificial intelligence that possesses the ability to understand, learn, and apply knowledge across a wide range of tasks — at a level comparable to humans. Unlike today's narrowly specialized *AI* systems, ***AGI*** would not be limited to one area, such as playing chess, recognizing images, or conducting conversations. Like a human, it would be able to flexibly adapt to new, previously unknown problems.

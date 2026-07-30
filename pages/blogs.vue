@@ -513,9 +513,6 @@ const heroCategoryLabel = computed(() => (featuredHero.value
 
 /* Toolbar */
 .toolbar {
-  position: sticky;
-  top: var(--nav-h);
-  z-index: 20;
   padding: 16px 0;
   background: color-mix(in oklab, var(--bg) 86%, transparent);
   backdrop-filter: blur(14px);
