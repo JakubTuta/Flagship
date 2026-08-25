@@ -22,7 +22,7 @@ MCP solves this problem by creating a universal standard. Now it is enough to im
 
 ### How does it work in practice?
 
-![Diagram of an MCP server sitting between an AI model and external resources such as code and documentation](https://files.jtuta.cloud/public/portfolio/blogs/UGHfFDj5q1hhIccwoBiU3Lul1irX1f.jpg)
+![Diagram of an MCP server sitting between an AI model and external resources such as code and documentation](https://files.jtuta.cloud/public/portfolio/blogs/UGHfFDj5q1hhIccwoBiU3Lul1irX1f.webp)
 
 MCP servers are lightweight programs that act as *bridges* between the AI model and an external data source or tool. They can be run locally on your computer *(for access to files, databases, or applications)* or remotely in the cloud *(for internet services)*.
 

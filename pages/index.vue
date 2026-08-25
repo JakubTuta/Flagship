@@ -83,7 +83,7 @@ const skillColumns = computed(() => [
   { label: t('landingPage.skills.columns.backend'), icon: 'mdi-code-braces', tags: ['Python', 'FastAPI', 'Django', 'Flask', 'gRPC', 'REST'] },
   { label: t('landingPage.skills.columns.cloud'), icon: 'mdi-cloud-outline', tags: ['GCP', 'Docker', 'Kubernetes', 'Firebase', 'GitHub Actions', 'GitLab CI'] },
   { label: t('landingPage.skills.columns.databases'), icon: 'mdi-database-outline', tags: ['PostgreSQL', 'Redis', 'MongoDB', 'Firestore', 'Elasticsearch'] },
-  { label: t('landingPage.skills.columns.frontend'), icon: 'mdi-monitor-outline', tags: ['Vue.js', 'Nuxt.js', 'TypeScript', 'JavaScript'] },
+  { label: t('landingPage.skills.columns.frontend'), icon: 'mdi-monitor', tags: ['Vue.js', 'Nuxt.js', 'TypeScript', 'JavaScript'] },
   { label: t('landingPage.skills.columns.versionControl'), icon: 'mdi-source-branch', tags: ['Git', 'GitHub', 'GitLab'] },
   { label: t('landingPage.skills.columns.observability'), icon: 'mdi-chart-line', tags: ['Sentry', 'Pytest', 'SSE'] },
 ])

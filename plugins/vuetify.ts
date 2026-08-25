@@ -1,13 +1,31 @@
-import '@mdi/font/css/materialdesignicons.css'
+import type { IconProps, IconSet } from 'vuetify'
 import { createVuetify } from 'vuetify'
-import { VFileUpload } from 'vuetify/labs/VFileUpload'
+import { VSvgIcon } from 'vuetify/components/VIcon'
+import { MDI_ICONS } from '~/constants/icons'
 import 'vuetify/styles'
+
+const mdiSvg: IconSet = {
+  component: (props: IconProps) => {
+    const name = typeof props.icon === 'string'
+      ? props.icon
+      : ''
+    const path = MDI_ICONS[name] ?? (name.startsWith('mdi-')
+      ? ''
+      : props.icon)
+
+    return h(VSvgIcon, { ...props, icon: path })
+  },
+}
 
 export default defineNuxtPlugin((nuxtApp) => {
   const themeCookie = useCookie<'light' | 'dark'>('tuta-theme', { default: () => 'dark' })
 
   const vuetify = createVuetify({
     ssr: true,
+    icons: {
+      defaultSet: 'mdi',
+      sets: { mdi: mdiSvg },
+    },
     theme: {
       defaultTheme: themeCookie.value,
       themes: {
@@ -102,9 +120,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     },
     display: {
       mobileBreakpoint: 'sm',
-    },
-    components: {
-      VFileUpload,
     },
   })
 

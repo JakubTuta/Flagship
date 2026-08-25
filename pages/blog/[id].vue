@@ -17,11 +17,15 @@ const blogSlug = route.params.id as string
 
 const { data: blogData, status: blogStatus } = useAsyncData(
   `blog-${blogSlug}`,
-  () => $fetch<IBlogSerialized>(`/api/blogs/${blogSlug}`),
+  () => $fetch<IBlogSerialized>(`/api/blogs/${blogSlug}`, { query: { lang: displayLocale.value } }),
+  { watch: [displayLocale] },
 )
 
 const isLoading = computed(() => blogStatus.value === 'pending')
 const selectedBlog = computed(() => blogData.value)
+
+const liveViewCount = ref<number | null>(null)
+const displayViewCount = computed(() => liveViewCount.value ?? selectedBlog.value?.viewCount ?? 0)
 
 function getCategoryTitle(category: string) {
   return blogCategoriesValues(t).find(cat => cat.value === category)?.title || category
@@ -118,14 +122,29 @@ watch(() => selectedBlog.value, (currentBlog) => {
   ])
 }, { immediate: true })
 
-onMounted(() => {
-  if (selectedBlog.value) {
-    setTimeout(() => {
-      if (selectedBlog.value) {
-        $fetch(`/api/blogs/${blogSlug}/view`, { method: 'POST' }).catch(() => {})
-      }
-    }, 1000 * 60)
-  }
+let viewTimer: ReturnType<typeof setTimeout> | null = null
+
+onMounted(async () => {
+  const initial = await $fetch<{ viewCount: number }>(`/api/blogs/${blogSlug}/views`)
+    .then(res => res.viewCount)
+    .catch(() => null)
+
+  if (initial !== null)
+    liveViewCount.value = initial
+
+  viewTimer = setTimeout(async () => {
+    const incremented = await $fetch<{ viewCount: number }>(`/api/blogs/${blogSlug}/view`, { method: 'POST' })
+      .then(res => res.viewCount)
+      .catch(() => null)
+
+    if (incremented !== null)
+      liveViewCount.value = incremented
+  }, 1000 * 15)
+})
+
+onBeforeUnmount(() => {
+  if (viewTimer)
+    clearTimeout(viewTimer)
 })
 
 function formatDate(date: Date | string | null) {
@@ -306,7 +325,7 @@ onUnmounted(() => {
 
       <span aria-hidden="true">·</span>
 
-      <span>{{ selectedBlog.viewCount }} {{ $t('blog.views') }}</span>
+      <span>{{ displayViewCount }} {{ $t('blog.views') }}</span>
     </div>
 
     <!-- Title -->

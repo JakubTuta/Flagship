@@ -18,6 +18,8 @@ RUN addgroup --system --gid 1001 nodejs && \
 
 COPY --from=builder --chown=nuxt:nodejs /app/.output ./
 
+RUN mkdir -p /app/.data/views && chown -R nuxt:nodejs /app/.data
+
 USER nuxt
 
 ENV NODE_ENV=production \

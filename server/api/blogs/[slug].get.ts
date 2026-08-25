@@ -1,4 +1,9 @@
 import type { IBlogSerialized } from '~/models/serialized'
+import type { ITocItem } from '~/models/toc'
+
+type TLang = 'en' | 'pl'
+
+const LANGS: TLang[] = ['en', 'pl']
 
 export default defineEventHandler(async (event): Promise<IBlogSerialized> => {
   const slug = getRouterParam(event, 'slug')
@@ -7,6 +12,11 @@ export default defineEventHandler(async (event): Promise<IBlogSerialized> => {
     throw createError({ statusCode: 400, statusMessage: 'Blog slug is required' })
   }
 
+  const requested = getQuery(event).lang
+  const langs: TLang[] = requested === 'en' || requested === 'pl'
+    ? [requested]
+    : LANGS
+
   try {
     const meta = await readContentAsset<Omit<IBlogSerialized, 'value' | 'content' | 'tableOfContents'>>(`blogs/${slug}/meta.json`)
 
@@ -14,15 +24,15 @@ export default defineEventHandler(async (event): Promise<IBlogSerialized> => {
       throw createError({ statusCode: 404, statusMessage: 'Blog not found' })
     }
 
-    const [enMd, plMd] = await Promise.all([
-      readContentRaw(`blogs/${slug}/en.md`),
-      readContentRaw(`blogs/${slug}/pl.md`),
-    ])
+    const content = { en: '', pl: '' }
+    const tableOfContents = { en: [] as ITocItem[], pl: [] as ITocItem[] }
 
-    const [en, pl] = await Promise.all([
-      renderMarkdown(enMd ?? '', `${slug}:en`, meta.title.en),
-      renderMarkdown(plMd ?? '', `${slug}:pl`, meta.title.pl),
-    ])
+    await Promise.all(langs.map(async (lang) => {
+      const source = await readContentRaw(`blogs/${slug}/${lang}.md`)
+      const rendered = await renderMarkdown(source ?? '', `${slug}:${lang}`, meta.title[lang])
+      content[lang] = rendered.html
+      tableOfContents[lang] = rendered.toc
+    }))
 
     const viewsStorage = useStorage('views')
     const liveCount = await viewsStorage.getItem<number>(slug)
@@ -31,8 +41,8 @@ export default defineEventHandler(async (event): Promise<IBlogSerialized> => {
     return {
       ...meta,
       value: slug,
-      content: { en: en.html, pl: pl.html },
-      tableOfContents: { en: en.toc, pl: pl.toc },
+      content,
+      tableOfContents,
       viewCount,
     }
   }

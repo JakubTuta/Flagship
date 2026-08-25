@@ -1,4 +1,5 @@
 /* eslint-disable node/prefer-global/process */
+import { fileURLToPath } from 'node:url'
 import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 
 const appName = 'Jakub Tutka | Developer Portfolio'
@@ -29,9 +30,6 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', href: '/images/profile.jpg' },
         { rel: 'manifest', href: '/manifest.json' },
         { rel: 'preconnect', href: 'https://files.jtuta.cloud', crossorigin: 'anonymous' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap' },
       ],
     },
   },
@@ -56,6 +54,7 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
     '@nuxtjs/i18n',
     '@unocss/nuxt',
+    '@nuxt/fonts',
     '@nuxtjs/sitemap',
     '@nuxtjs/robots',
     (_options, nuxt) => {
@@ -69,6 +68,19 @@ export default defineNuxtConfig({
     '@unocss/reset/tailwind.css',
     'assets/css/design-system.css',
   ],
+
+  fonts: {
+    defaults: {
+      subsets: ['latin', 'latin-ext'],
+      styles: ['normal'],
+    },
+    families: [
+      { name: 'Newsreader', provider: 'google', weights: [400, 500, 600], global: true, preload: true },
+      { name: 'Onest', provider: 'google', weights: [400, 500, 600, 700], global: true, preload: true },
+      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500], global: true },
+      { name: 'Roboto', provider: 'none' },
+    ],
+  },
 
   vite: {
     vue: {
@@ -92,12 +104,24 @@ export default defineNuxtConfig({
 
   ssr: true,
 
+  sourcemap: {
+    server: false,
+    client: false,
+  },
+
   nitro: {
     preset: 'node-server',
+    compressPublicAssets: {
+      gzip: true,
+      brotli: true,
+    },
+    externals: {
+      inline: ['@mdi/js'],
+    },
     serverAssets: [
       {
         baseName: 'content',
-        dir: 'server/content',
+        dir: fileURLToPath(new URL('server/content', import.meta.url)),
       },
     ],
     storage: {
@@ -116,6 +140,16 @@ export default defineNuxtConfig({
       crawlLinks: true,
       routes: ['/blogs'],
     },
+  },
+
+  routeRules: {
+    '/api/projects': { cache: { maxAge: 3600, swr: true } },
+    '/api/blogs/published': { cache: { maxAge: 300, swr: true } },
+    '/api/blogs/sitemap': { cache: { maxAge: 3600, swr: true } },
+    '/files/**': { headers: { 'cache-control': 'public, max-age=604800' } },
+    '/images/**': { headers: { 'cache-control': 'public, max-age=2592000, immutable' } },
+    '/favicon.ico': { headers: { 'cache-control': 'public, max-age=2592000' } },
+    '/manifest.json': { headers: { 'cache-control': 'public, max-age=86400' } },
   },
 
   experimental: {

@@ -1,6 +1,7 @@
 import markdownIt from 'markdown-it'
 import markdownItAnchor from 'markdown-it-anchor'
-import { createHighlighter } from 'shiki'
+import { createHighlighterCore } from 'shiki/core'
+import { createOnigurumaEngine } from 'shiki/engine/oniguruma'
 import type { ITocItem } from '~/models/toc'
 
 export interface RenderedMarkdown {
@@ -8,13 +9,29 @@ export interface RenderedMarkdown {
   toc: ITocItem[]
 }
 
-let _hlPromise: ReturnType<typeof createHighlighter> | null = null
+let _hlPromise: ReturnType<typeof createHighlighterCore> | null = null
 
 function ensureHighlighter() {
   if (!_hlPromise) {
-    _hlPromise = createHighlighter({
-      themes: ['github-light', 'github-dark'],
-      langs: ['bash', 'css', 'dockerfile', 'html', 'javascript', 'json', 'python', 'sql', 'typescript', 'yaml'],
+    _hlPromise = createHighlighterCore({
+      themes: [
+        import('@shikijs/themes/github-light'),
+        import('@shikijs/themes/github-dark'),
+      ],
+      langs: [
+        import('@shikijs/langs/bash'),
+        import('@shikijs/langs/css'),
+        import('@shikijs/langs/docker'),
+        import('@shikijs/langs/html'),
+        import('@shikijs/langs/javascript'),
+        import('@shikijs/langs/json'),
+        import('@shikijs/langs/python'),
+        import('@shikijs/langs/sql'),
+        import('@shikijs/langs/typescript'),
+        import('@shikijs/langs/vue'),
+        import('@shikijs/langs/yaml'),
+      ],
+      engine: createOnigurumaEngine(() => import('shiki/wasm')),
     })
   }
 

@@ -66,7 +66,7 @@ Drugą był **rozmiar okna kontekstowego**. Gemini dobił do około miliona toke
 
 Google spopularyzowało też **Mixture-of-Experts (MoE)** w modelach głównego nurtu: zamiast uruchamiać całą sieć dla każdego tokenu, MoE kieruje każde zapytanie przez podzbiór wyspecjalizowanych podsieci. Praktyczny efekt to model o dużej łącznej liczbie parametrów, którego uruchomienie kosztuje znacznie mniej, niż ta liczba sugeruje. MoE jest dziś niemal powszechne na czele stawki.
 
-![Porównanie modelu Gemini 2.5 Pro z innymi flagowymi modelami w rankingu LMArena, stan z 2025 roku](https://files.jtuta.cloud/public/portfolio/blogs/QytUFpb68boQeP4LyNkIOoO7b4nqyj.gif)
+![Porównanie modelu Gemini 2.5 Pro z innymi flagowymi modelami w rankingu LMArena, stan z 2025 roku](https://files.jtuta.cloud/public/portfolio/blogs/QytUFpb68boQeP4LyNkIOoO7b4nqyj.webp)
 
 *Artefakt epoki: ranking LMArena tak, jak wyglądał w 2025 roku. Każdy model z tego zrzutu ekranu został już zastąpiony — co dokładnie pokazuje, ile warte są migawki z benchmarków.*
 

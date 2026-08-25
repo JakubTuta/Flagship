@@ -66,7 +66,7 @@
         "pl": "Self-hosting obserwowalności klasy produkcyjnej bez vendor lock-in"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/ledger.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/ledger.webp"
   },
   {
     "title": "Wony",
@@ -129,7 +129,7 @@
         "pl": "Przełączanie między Claude, Gemini i Ollama za jednym interfejsem"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/wony.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/wony.webp"
   },
   {
     "title": "Code Lens",
@@ -179,7 +179,7 @@
         "pl": "Generowanie kodu testów przy użyciu Gemini/Claude"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/code-lens.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/code-lens.webp"
   },
   {
     "title": "Finance",
@@ -234,7 +234,7 @@
         "pl": "Przekształcanie surowych transakcji w użyteczne wnioski o wydatkach"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/finance.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/finance.webp"
   },
   {
     "title": "Flagship",
@@ -289,7 +289,7 @@
         "pl": "Utrzymanie szybkiego i responsywnego frontendu na każdym ekranie"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/flagship.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/flagship.webp"
   },
   {
     "title": "Flappy Bird",
@@ -325,7 +325,7 @@
         "pl": "Prosta fizyka — grawitacja i skok"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/flappy-bird.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/flappy-bird.webp"
   },
   {
     "title": "Minsik",
@@ -385,7 +385,7 @@
         "pl": "Ciągłe pobieranie danych z zewnętrznych API (Open Library, Google Books)"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/minsik.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/minsik.webp"
   },
   {
     "title": "League Rats",
@@ -434,7 +434,7 @@
         "pl": "Wykorzystanie Firebase do przechowywania danych i autoryzacji"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/league-rats.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/league-rats.webp"
   },
   {
     "title": "Neural Network",
@@ -540,7 +540,7 @@
         "pl": "Projektowanie pod prywatność — nic nie opuszcza maszyny"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/ollama-chat.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/ollama-chat.webp"
   },
   {
     "title": "SnakeAI",
@@ -577,7 +577,7 @@
         "pl": "Podstawy budowy gry w PyGame"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/snake-ai.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/snake-ai.webp"
   },
   {
     "title": "Strona randkowa",
@@ -627,7 +627,7 @@
         "pl": "Praca zespołowa na jednym repozytorium"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/strona-randkowa.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/strona-randkowa.webp"
   },
   {
     "title": "Summarizzler",
@@ -681,6 +681,6 @@
         "pl": "Wdrożenie aplikacji full-stack od początku do końca"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/summarizzler.png"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/summarizzler.webp"
   }
 ]

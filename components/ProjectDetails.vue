@@ -190,7 +190,7 @@ function closeDialog() {
           :href="project.demoUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-ghost btn-sm"
+          class="btn btn-sm btn-ghost"
         >
           <v-icon
             size="14"

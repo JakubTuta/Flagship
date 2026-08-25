@@ -33,7 +33,19 @@ const { data: blogsData, status: blogsStatus } = useAsyncData(
 
 const loading = computed(() => blogsStatus.value === 'pending')
 
-const publishedBlogs = computed(() => blogsData.value || [])
+const liveViewCounts = ref<Record<string, number>>({})
+
+const publishedBlogs = computed(() => (blogsData.value || []).map(blog => ({
+  ...blog,
+  viewCount: liveViewCounts.value[blog.value] ?? blog.viewCount,
+})))
+
+onMounted(async () => {
+  const counts = await $fetch<Record<string, number>>('/api/blogs/views').catch(() => null)
+
+  if (counts)
+    liveViewCounts.value = counts
+})
 
 watch(blogsData, (data) => {
   if (data) {

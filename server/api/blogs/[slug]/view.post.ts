@@ -13,9 +13,10 @@ export default defineEventHandler(async (event) => {
 
     const storage = useStorage('views')
     const current = await storage.getItem<number>(slug) ?? meta.viewCount ?? 0
-    await storage.setItem(slug, current + 1)
+    const next = current + 1
+    await storage.setItem(slug, next)
 
-    return { success: true }
+    return { success: true, viewCount: next }
   }
   catch (error: any) {
     if (error.statusCode)

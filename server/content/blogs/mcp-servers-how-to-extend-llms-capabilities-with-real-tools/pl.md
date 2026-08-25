@@ -22,7 +22,7 @@ MCP rozwiązuje ten problem poprzez stworzenie uniwersalnego standardu. Teraz wy
 
 ### Jak to działa w praktyce?
 
-![Diagram serwera MCP pośredniczącego między modelem AI a zewnętrznymi zasobami, takimi jak kod i dokumentacja](https://files.jtuta.cloud/public/portfolio/blogs/UGHfFDj5q1hhIccwoBiU3Lul1irX1f.jpg)
+![Diagram serwera MCP pośredniczącego między modelem AI a zewnętrznymi zasobami, takimi jak kod i dokumentacja](https://files.jtuta.cloud/public/portfolio/blogs/UGHfFDj5q1hhIccwoBiU3Lul1irX1f.webp)
 
 Serwery MCP to lekkie programy, które działają jako *mostki* pomiędzy modelem AI a zewnętrznym źródłem danych lub narzędziem. Mogą być uruchamiane lokalnie na Twoim komputerze *(dla dostępu do plików, baz danych czy aplikacji)* lub zdalnie w chmurze *(dla usług internetowych)*.
 

@@ -1,12 +1,12 @@
 ﻿## Wprowadzenie
 
-![](https://files.jtuta.cloud/public/portfolio/blogs/5BJYLX6YJUQF4wXikNINDSCDZNvpQk.jpg)
+![](https://files.jtuta.cloud/public/portfolio/blogs/5BJYLX6YJUQF4wXikNINDSCDZNvpQk.webp)
 
 Notacja *O(n)* w strukturach danych opisuje najgorszy przypadek złożoności algorytmu, analizując w jaki sposób jego wydajność (czas wykonania lub wykorzystanie pamięci) skaluje się wraz z rozmiarem danych wejściowych, oznaczonym przez "n".
 
 ## Tablica
 
-![](https://files.jtuta.cloud/public/portfolio/blogs/Qw8mDu3l0DXPxIrBn89QDSXhqiBxf.png)
+![](https://files.jtuta.cloud/public/portfolio/blogs/Qw8mDu3l0DXPxIrBn89QDSXhqiBxf.webp)
 
 **Opis**
 Tablice to kolekcje elementów przechowywanych w ciągłej pamięci komputera, do wybranego elementu można dostać się za pomocą numerycznego indeksu. Każdy element zajmuje taką samą ilość pamięci pozwalając na prosty dostęp do danych pod wybranym indeksem *(początek pamięci + (indeks * ilość pamięci pojedynczego elementu))*.
@@ -29,7 +29,7 @@ Tablice to kolekcje elementów przechowywanych w ciągłej pamięci komputera, d
 
 ## Lista powiązana
 
-![](https://files.jtuta.cloud/public/portfolio/blogs/gSe0VP7oH9UlkiiHqfCWcMPd5TuLmY.jpg)
+![](https://files.jtuta.cloud/public/portfolio/blogs/gSe0VP7oH9UlkiiHqfCWcMPd5TuLmY.webp)
 
 **Opis**
 Lista powiązana składa się z węzłów zawierających dane oraz wskaźnik do następnego elementu (czasami też do poprzedniego - **podwójnie powiązana lista**). Elementy przechowywane są w różnych, rozproszonych miejscach pamięci, powiązane są jedynie poprzez referencje w pamięci tworząc sekwencyjny łańcuch danych bez potrzeby rezerwowania dużego bloku pamięci.
@@ -52,7 +52,7 @@ Lista powiązana składa się z węzłów zawierających dane oraz wskaźnik do 
 
 ## Tablica hashująca
 
-![](https://files.jtuta.cloud/public/portfolio/blogs/l8dvV8AzxsXng1DSX2oVnWZltEggGy.png)
+![](https://files.jtuta.cloud/public/portfolio/blogs/l8dvV8AzxsXng1DSX2oVnWZltEggGy.webp)
 
 **Opis**
 To specjalny rodzaj tablicy, gdzie kluczem może być dowolny typ danych: liczba, tekst, obiekt. Wykorzystuje funkcję hashującą do obliczania indeksu w tablicy co pozwala na bardzo szybki dostęp do wartości pod podanym kluczem. Bardzo ważna jest dobra funkcja hashująca, gdyż to ona pozwoli zapobiec konfliktom między kluczami. Nowoczesne implementacje (jak Python dict czy Java HashMap) mają bardzo dobre funkcje hashujące i techniki rozwiązywania kolizji, dzięki czemu najgorszy przypadek *O(n)* jest w praktyce bardzo rzadki.
@@ -75,7 +75,7 @@ To specjalny rodzaj tablicy, gdzie kluczem może być dowolny typ danych: liczba
 
 ## Zestaw
 
-![](https://files.jtuta.cloud/public/portfolio/blogs/kqMNkvdKTh2YnsEU3rmGVbNLDdxbGS.png)
+![](https://files.jtuta.cloud/public/portfolio/blogs/kqMNkvdKTh2YnsEU3rmGVbNLDdxbGS.webp)
 
 **Opis**
 Zestawy to kolekcje, które wymuszają unikalność danych przechowując każdą wartość maksymalnie raz. Typowo implementowane przy pomocy tablic hashujących lub zbalansowanych drzew zapewniając wydajne sprawdzanie istnienia wartości i operacje matematyczne.
@@ -97,7 +97,7 @@ Zestawy to kolekcje, które wymuszają unikalność danych przechowując każdą
 
 ## Stos
 
-![](https://files.jtuta.cloud/public/portfolio/blogs/buxDqyRgmdvA1hm4Ce93yVHyZpqMVl.png)
+![](https://files.jtuta.cloud/public/portfolio/blogs/buxDqyRgmdvA1hm4Ce93yVHyZpqMVl.webp)
 
 **Opis**
 Stos to abstrakcyjna struktura danych implementująca styl dostępu **FILO *(First In - Last Out)***. Sam w sobie nie jest oddzielną strukturą danych, tak jak tablice czy lista powiązana, a jedynie wykorzystuje różne implementacje zapewniając inny dostęp do danych. Elementy są dodawane i usuwane z tej samej strony, tak zwanej "góry stosu". Można sobie wyobrazić jak ustawianie książek na stosie, żeby dostać się na dół, trzeba najpierw usunąć wszystkie z góry.
@@ -120,7 +120,7 @@ Stos to abstrakcyjna struktura danych implementująca styl dostępu **FILO *(Fir
 
 ## Kolejka
 
-![](https://files.jtuta.cloud/public/portfolio/blogs/9ECsGjIHkih5uIn4tGycukH8rwGAVU.png)
+![](https://files.jtuta.cloud/public/portfolio/blogs/9ECsGjIHkih5uIn4tGycukH8rwGAVU.webp)
 
 **Opis**
 Podobnie do stosu, kolejka to też abstrakcyjna struktura danych, ale implementuje styl dostępu **FIFO *(First In - First Out)***. Elementy dodawane są na tył, a usuwane od przodu, co zapewnia sprawiedliwe przetwarzanie danych w kolejności w jakiej je dodaliśmy. Wydajną implementację można uzyskać wykorzystując circular buffer lub podwójnie powiązaną listę.
@@ -142,7 +142,7 @@ Podobnie do stosu, kolejka to też abstrakcyjna struktura danych, ale implementu
 
 ## Drzewa
 
-![](https://files.jtuta.cloud/public/portfolio/blogs/83XGx2QXOPTkffeFw5MPwNuNFaDNfY.jpg)
+![](https://files.jtuta.cloud/public/portfolio/blogs/83XGx2QXOPTkffeFw5MPwNuNFaDNfY.webp)
 
 **Opis**
 Drzewa to hierarchiczna struktura danych zawierająca węzły połączone krawędziami, z jednego węzła do drugiego zawsze jest tylko 1 połączenie. Drzewo zawsze zaczyna się od jednego elementu, tak zwanego **"korzenia"**, w przypadku zwykłych drzew każdy węzęł może posiadać zero lub wiele potomnych węzłów tworząc relacje rodzic-dziecko pomiędzy węzłami. Popularne samobalansujące się implementacje to drzewa AVL i Red-Black.
@@ -166,7 +166,7 @@ Drzewa to hierarchiczna struktura danych zawierająca węzły połączone krawę
 
 ## Graf
 
-![](https://files.jtuta.cloud/public/portfolio/blogs/JhXKjxXTnDP6s4mkahUWoVgLxAeSVg.png)
+![](https://files.jtuta.cloud/public/portfolio/blogs/JhXKjxXTnDP6s4mkahUWoVgLxAeSVg.webp)
 
 **Opis**
 Grafy to kolekcje wierzchołków połączonych krawędziami reprezentującymi relacje pomiędzy wartościami. Mogą być jedno lub dwu kierunkowe, ważone - nieważone lub cykliczne, dzięki czemu mogą być najbardziej zróżnicowane wśród struktur danych. Złożoności operacji bardzo zależą od sposobu reprezentacji - poniższe dotyczą reprezentacji za pomocą listy sąsiedztwa.
