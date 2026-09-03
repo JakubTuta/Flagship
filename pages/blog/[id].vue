@@ -17,12 +17,21 @@ const blogSlug = route.params.id as string
 
 const { data: blogData, status: blogStatus } = useAsyncData(
   `blog-${blogSlug}`,
-  () => $fetch<IBlogSerialized>(`/api/blogs/${blogSlug}`, { query: { lang: displayLocale.value } }),
-  { watch: [displayLocale] },
+  () => $fetch<IBlogSerialized>(`/api/blogs/${blogSlug}`),
 )
 
 const isLoading = computed(() => blogStatus.value === 'pending')
 const selectedBlog = computed(() => blogData.value)
+
+const ssrLocale = useState<'en' | 'pl'>(`blog-locale-${blogSlug}`, () => displayLocale.value)
+const hydrated = ref(false)
+
+const renderLocale = computed<'en' | 'pl'>(() => (hydrated.value
+  ? displayLocale.value
+  : ssrLocale.value))
+
+const articleContent = computed(() => selectedBlog.value?.content[renderLocale.value] || selectedBlog.value?.content.en || '')
+const articleToc = computed(() => selectedBlog.value?.tableOfContents?.[renderLocale.value] || [])
 
 const liveViewCount = ref<number | null>(null)
 const displayViewCount = computed(() => liveViewCount.value ?? selectedBlog.value?.viewCount ?? 0)
@@ -180,8 +189,7 @@ let tocObserver: IntersectionObserver | null = null
 let scrollCleanup: (() => void) | null = null
 
 function setupTocObserver() {
-  const toc = selectedBlog.value?.tableOfContents?.[displayLocale.value]
-  if (!toc?.length)
+  if (!articleToc.value.length)
     return
 
   tocObserver?.disconnect()
@@ -199,7 +207,7 @@ function setupTocObserver() {
   )
 
   nextTick(() => {
-    selectedBlog.value?.tableOfContents?.[displayLocale.value]?.forEach((item) => {
+    articleToc.value.forEach((item) => {
       const el = document.getElementById(item.id)
       if (el)
         tocObserver?.observe(el)
@@ -208,6 +216,8 @@ function setupTocObserver() {
 }
 
 onMounted(() => {
+  hydrated.value = true
+
   const updateProgress = () => {
     const el = document.documentElement
     const total = el.scrollHeight - el.clientHeight
@@ -222,13 +232,7 @@ onMounted(() => {
   setupTocObserver()
 })
 
-watch(selectedBlog, (val) => {
-  if (!import.meta.server && val) {
-    setupTocObserver()
-  }
-})
-
-watch(displayLocale, () => {
+watch([selectedBlog, renderLocale], () => {
   if (!import.meta.server) {
     setupTocObserver()
   }
@@ -330,7 +334,7 @@ onUnmounted(() => {
 
     <!-- Title -->
     <h1 class="post-title">
-      {{ selectedBlog.title[displayLocale] }}
+      {{ selectedBlog.title[renderLocale] }}
     </h1>
 
     <!-- Byline -->
@@ -354,7 +358,7 @@ onUnmounted(() => {
     >
       <v-img
         :src="selectedBlog.image"
-        :alt="`${selectedBlog.title[displayLocale]} - cover image`"
+        :alt="`${selectedBlog.title[renderLocale]} - cover image`"
         cover
         width="100%"
         height="100%"
@@ -363,7 +367,7 @@ onUnmounted(() => {
 
     <!-- Disclaimer -->
     <div
-      v-if="selectedBlog.mainLanguage && selectedBlog.mainLanguage !== displayLocale"
+      v-if="selectedBlog.mainLanguage && selectedBlog.mainLanguage !== renderLocale"
       class="disclaimer"
     >
       <v-icon
@@ -380,11 +384,11 @@ onUnmounted(() => {
     <!-- Post layout: TOC sidebar + prose -->
     <div
       class="post-layout"
-      :class="[{'post-layout--notoc': !selectedBlog.tableOfContents?.[displayLocale]?.length}]"
+      :class="[{'post-layout--notoc': !articleToc.length}]"
     >
       <!-- TOC sidebar -->
       <nav
-        v-if="selectedBlog.tableOfContents?.[displayLocale]?.length"
+        v-if="articleToc.length"
         class="toc"
         aria-label="Table of contents"
       >
@@ -393,7 +397,7 @@ onUnmounted(() => {
         </div>
 
         <a
-          v-for="item in selectedBlog.tableOfContents[displayLocale]"
+          v-for="item in articleToc"
           :key="item.id"
           :href="`#${item.id}`"
           :class="{'sub': item.subLevel !== null,
@@ -408,7 +412,7 @@ onUnmounted(() => {
       <!-- Prose -->
       <div class="prose">
         <BlogContent
-          :blog-content="selectedBlog.content[displayLocale]"
+          :blog-content="articleContent"
         />
 
         <!-- Related links -->

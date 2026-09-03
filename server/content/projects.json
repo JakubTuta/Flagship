@@ -489,8 +489,8 @@
     "image": null
   },
   {
-    "title": "OllamaChat",
-    "value": "ollama-chat",
+    "title": "ReiChat",
+    "value": "rei-chat",
     "shortDescription": {
       "en": "Local AI chat — run LLMs on your own machine with Docker and Ollama, fully private.",
       "pl": "Lokalny chat AI — uruchom LLM-y u siebie z Dockerem i Ollama, w pełni prywatnie."
@@ -499,7 +499,7 @@
       "en": "A chat app for running large language models locally with Ollama and Docker, so your conversations never leave your machine. Nuxt frontend, Django backend, MongoDB for history — sign in, pick a model, and chat without sending anything to the cloud.",
       "pl": "Aplikacja czatu do uruchamiania dużych modeli językowych lokalnie z Ollama i Dockerem, dzięki czemu rozmowy nigdy nie opuszczają twojej maszyny. Frontend w Nuxt, backend Django, MongoDB na historię — zaloguj się, wybierz model i rozmawiaj bez wysyłania czegokolwiek do chmury."
     },
-    "url": "https://github.com/JakubTuta/chatbot",
+    "url": "https://github.com/JakubTuta/ReiChat",
     "demoUrl": null,
     "featured": true,
     "showOnHome": false,
@@ -540,7 +540,7 @@
         "pl": "Projektowanie pod prywatność — nic nie opuszcza maszyny"
       }
     ],
-    "image": "https://files.jtuta.cloud/public/portfolio/projects/ollama-chat.webp"
+    "image": "https://files.jtuta.cloud/public/portfolio/projects/rei-chat.webp"
   },
   {
     "title": "SnakeAI",
