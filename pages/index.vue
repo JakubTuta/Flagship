@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const { t } = useI18n()
+import type { ITranslatedText } from '~/models/translatedText'
+
+const { t, locale } = useI18n()
 
 useSeo({
   useTranslation: true,
@@ -23,7 +25,7 @@ addOrganization({
   logo: '/images/profile.jpg',
   socialLinks: [
     'https://github.com/JakubTuta',
-    'https://www.linkedin.com/in/jakub-tutka-077b55352/',
+    'https://www.linkedin.com/in/jakub-tutka-dev',
   ],
 })
 
@@ -79,14 +81,21 @@ const stats = computed(() => [
   { value: 20, accent: '+', label: t('landingPage.stats.technologies') },
 ])
 
-const skillColumns = computed(() => [
-  { label: t('landingPage.skills.columns.backend'), icon: 'mdi-code-braces', tags: ['Python', 'FastAPI', 'Django', 'Flask', 'gRPC', 'REST'] },
-  { label: t('landingPage.skills.columns.cloud'), icon: 'mdi-cloud-outline', tags: ['GCP', 'Docker', 'Kubernetes', 'Firebase', 'GitHub Actions', 'GitLab CI'] },
-  { label: t('landingPage.skills.columns.databases'), icon: 'mdi-database-outline', tags: ['PostgreSQL', 'Redis', 'MongoDB', 'Firestore', 'Elasticsearch'] },
-  { label: t('landingPage.skills.columns.frontend'), icon: 'mdi-monitor', tags: ['Vue.js', 'Nuxt.js', 'TypeScript', 'JavaScript'] },
-  { label: t('landingPage.skills.columns.versionControl'), icon: 'mdi-source-branch', tags: ['Git', 'GitHub', 'GitLab'] },
-  { label: t('landingPage.skills.columns.observability'), icon: 'mdi-chart-line', tags: ['Sentry', 'Pytest', 'SSE'] },
-])
+function translate(text: ITranslatedText | string) {
+  if (typeof text === 'string')
+    return text
+
+  return text[locale.value as 'en' | 'pl'] || text.en
+}
+
+const skillColumns = computed(() => RESUME_DATA.skills
+  .filter(category => category.showOnHome)
+  .map(category => ({
+    label: translate(category.title),
+    icon: category.icon,
+    tags: category.skills.map(skill => translate(skill.name)),
+  })),
+)
 
 const valueCards = computed(() => [
   {
@@ -185,7 +194,7 @@ const valueCards = computed(() => [
             </a>
 
             <a
-              href="https://www.linkedin.com/in/jakub-tutka-077b55352/"
+              href="https://www.linkedin.com/in/jakub-tutka-dev"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -479,7 +488,7 @@ const valueCards = computed(() => [
           </a>
 
           <a
-            href="https://www.linkedin.com/in/jakub-tutka-077b55352/"
+            href="https://www.linkedin.com/in/jakub-tutka-dev"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-ghost"

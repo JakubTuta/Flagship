@@ -134,15 +134,7 @@
       "subtitle": "Technologies and tools I use to build reliable, scalable solutions",
       "eyebrow": "Expertise",
       "heading": "Areas I work across",
-      "about": "The tools and disciplines I rely on to deliver reliable, scalable work.",
-      "columns": {
-        "backend": "Backend",
-        "cloud": "Cloud & DevOps",
-        "databases": "Databases",
-        "frontend": "Frontend",
-        "versionControl": "Version control",
-        "observability": "Observability"
-      }
+      "about": "The tools and disciplines I rely on to deliver reliable, scalable work."
     },
     "values": {
       "ownership": {
@@ -151,7 +143,7 @@
       },
       "fearless": {
         "title": "Fearless about new tech",
-        "body": "gRPC, Kubernetes, NEAT, a neural net from scratch — I learn what a problem needs and go deep."
+        "body": "gRPC, RabbitMQ, NEAT, a neural net from scratch — I learn what a problem needs and go deep."
       },
       "production": {
         "title": "Production-minded",
@@ -199,13 +191,6 @@
     "highlightedProjects": {
       "title": "Highlighted Projects",
       "view": "View"
-    },
-    "interests": {
-      "1": "Software Development",
-      "2": "Continuous Learning",
-      "3": "Technology Trends",
-      "4": "Problem Solving",
-      "title": "Personal Interests"
     },
     "links": {
       "github": "GitHub Profile",

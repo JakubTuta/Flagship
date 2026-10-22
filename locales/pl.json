@@ -134,15 +134,7 @@
       "subtitle": "Technologie i narzędzia, których używam do tworzenia niezawodnych, skalowalnych rozwiązań",
       "eyebrow": "Ekspertyza",
       "heading": "Obszary, w których pracuję",
-      "about": "Narzędzia i dyscypliny, na których polegam, aby dostarczać niezawodną, skalowalną pracę.",
-      "columns": {
-        "backend": "Backend",
-        "cloud": "Cloud & DevOps",
-        "databases": "Bazy danych",
-        "frontend": "Frontend",
-        "versionControl": "Kontrola wersji",
-        "observability": "Obserwowalność"
-      }
+      "about": "Narzędzia i dyscypliny, na których polegam, aby dostarczać niezawodną, skalowalną pracę."
     },
     "values": {
       "ownership": {
@@ -151,7 +143,7 @@
       },
       "fearless": {
         "title": "Odwaga w nowych technologiach",
-        "body": "gRPC, Kubernetes, NEAT, sieć neuronowa od zera — uczę się tego, czego wymaga problem, i zagłębiam się w temat."
+        "body": "gRPC, RabbitMQ, NEAT, sieć neuronowa od zera — uczę się tego, czego wymaga problem, i zagłębiam się w temat."
       },
       "production": {
         "title": "Myślenie produkcyjne",
@@ -199,13 +191,6 @@
     "highlightedProjects": {
       "title": "Wyróżnione projekty",
       "view": "Zobacz"
-    },
-    "interests": {
-      "1": "Rozwój oprogramowania",
-      "2": "Ciągłe uczenie się",
-      "3": "Trendy technologiczne",
-      "4": "Rozwiązywanie problemów",
-      "title": "Zainteresowania osobiste"
     },
     "links": {
       "github": "Profil GitHub",

@@ -52,7 +52,7 @@ export interface IEducationSerialized {
 
 export interface IWorkExperienceSerialized {
   position: ITranslatedText
-  company: string
+  company: string | ITranslatedText
   startDate: string
   endDate: string | null
   responsibilities: ITranslatedText[]
@@ -71,19 +71,15 @@ export interface IResumeSerialized {
     email: string
     phone: string
     location: ITranslatedText
-    birthDate: string
   }
   education: IEducationSerialized[]
   workExperience: IWorkExperienceSerialized[]
   highlightedProjects: IHighlightedProjectSerialized[]
   skills: Array<{
     title: ITranslatedText
-    skills: Array<{ name: string, color: string }>
-  }>
-  interests: Array<{
-    name: ITranslatedText
     icon: string
-    color: string
+    showOnHome: boolean
+    skills: Array<{ name: string | ITranslatedText }>
   }>
   links: Array<{
     name: ITranslatedText

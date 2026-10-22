@@ -6,7 +6,6 @@ export interface IPersonalInfo {
   email: string
   phone: string
   location: ITranslatedText
-  birthDate: string
 }
 
 export interface IEducation {
@@ -20,7 +19,7 @@ export interface IEducation {
 
 export interface IWorkExperience {
   position: ITranslatedText
-  company: string
+  company: string | ITranslatedText
   startDate: Date
   endDate: Date | null
   responsibilities: ITranslatedText[]
@@ -33,19 +32,14 @@ export interface IHighlightedProject {
 }
 
 export interface ISkill {
-  name: string
-  color: string
+  name: string | ITranslatedText
 }
 
 export interface ISkillCategory {
   title: ITranslatedText
-  skills: ISkill[]
-}
-
-export interface IInterest {
-  name: ITranslatedText
   icon: string
-  color: string
+  showOnHome: boolean
+  skills: ISkill[]
 }
 
 export interface ILink {
@@ -61,7 +55,6 @@ export interface IResume {
   workExperience: IWorkExperience[]
   highlightedProjects: IHighlightedProject[]
   skills: ISkillCategory[]
-  interests: IInterest[]
   links: ILink[]
   footerText: ITranslatedText
 }

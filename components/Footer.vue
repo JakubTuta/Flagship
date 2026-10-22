@@ -15,7 +15,7 @@ const elsewhereLinks = [
   },
   {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/jakub-tutka-077b55352/',
+    href: 'https://www.linkedin.com/in/jakub-tutka-dev',
   },
   {
     label: 'Email',

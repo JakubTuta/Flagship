@@ -13,15 +13,13 @@ const { addPerson, addBreadcrumbs } = useStructuredData()
 
 addPerson({
   name: 'Jakub Tutka',
-  jobTitle: locale.value === 'en'
-    ? 'Full-stack Developer'
-    : 'Programista Full-stack',
+  jobTitle: 'Software Engineer',
   email: 'jakubtutka02@gmail.com',
   image: '/images/profile.jpg',
   description: t('seo.pages.resume.description'),
   socialLinks: [
     'https://github.com/JakubTuta',
-    'https://www.linkedin.com/in/jakub-tutka-077b55352/',
+    'https://www.linkedin.com/in/jakub-tutka-dev',
     'https://jakubtutka.com',
   ],
 })
@@ -38,7 +36,6 @@ const education = resume.education
 const workExperience = resume.workExperience
 const highlightedProjects = resume.highlightedProjects
 const skills = resume.skills
-const interests = resume.interests
 const links = resume.links
 
 function getTranslatedText(text: { en: string, pl: string } | string) {
@@ -55,12 +52,12 @@ function handlePrint() {
     const a = document.createElement('a')
 
     if (locale.value === 'en') {
-      a.href = `/files/Jakub_Tutka_Resume_EN_2.pdf`
-      a.download = `Jakub_Tutka_Resume_EN_2.pdf`
+      a.href = '/files/Jakub_Tutka_resume.pdf'
+      a.download = 'Jakub_Tutka_resume.pdf'
     }
     else if (locale.value === 'pl') {
-      a.href = '/files/Jakub_Tutka_CV_PL_2.pdf'
-      a.download = 'Jakub_Tutka_CV_PL_2.pdf'
+      a.href = '/files/Jakub_Tutka_cv.pdf'
+      a.download = 'Jakub_Tutka_cv.pdf'
     }
     a.target = '_blank'
     document.body.appendChild(a)
@@ -209,16 +206,6 @@ function calculateDate(date1: Date, date2: Date | null): string {
           >mdi-map-marker-outline</v-icon>
           {{ getTranslatedText(personalInfo.location) }}
         </span>
-
-        <span class="cchip">
-          <v-icon
-            size="14"
-            color="accent"
-          >mdi-cake-variant-outline</v-icon>
-          {{ locale === 'en'
-            ? 'Born'
-            : 'Ur.' }} {{ personalInfo.birthDate }}
-        </span>
       </Reveal>
     </section>
 
@@ -234,8 +221,8 @@ function calculateDate(date1: Date, date2: Date | null): string {
           <Reveal class="block">
             <p class="r-summary">
               {{ locale === 'en'
-                ? 'Backend-focused software engineer with 3+ years of professional experience designing and deploying scalable server-side systems. I specialise in Python (FastAPI, Django) with a strong emphasis on API performance optimization, database design and microservice architecture. I run production workloads on Google Cloud Platform and approach backend development with an engineering mindset — clear architecture, documented APIs and infrastructure that scales reliably under load.'
-                : 'Inżynier oprogramowania skupiony na backendzie z ponad 3-letnim doświadczeniem zawodowym w projektowaniu i wdrażaniu skalowalnych systemów. Specjalizuję się w Pythonie (FastAPI, Django) z naciskiem na optymalizację wydajności API, projektowanie baz danych i architekturę mikroserwisów. Uruchamiam produkcyjne obciążenia na Google Cloud Platform i podchodzę do backendowego programowania z inżynierskim nastawieniem.'
+                ? 'Full stack software engineer with 3 years of professional experience building and running web applications and cloud services end to end: Python (FastAPI, Django) backends, TypeScript (React, Vue.js, Nuxt.js) frontends, and Docker-based CI/CD on GCP. Currently freelancing for international clients and running two self-built production systems, including a log analytics platform handling 11,000+ logs/second. Strong in PostgreSQL, Redis, Elasticsearch, RabbitMQ and LLM API integration.'
+                : 'Inżynier oprogramowania full stack z 3-letnim doświadczeniem zawodowym w budowaniu i utrzymywaniu aplikacji internetowych i usług chmurowych end-to-end: backend w Pythonie (FastAPI, Django), frontend w TypeScript (React, Vue.js, Nuxt.js) oraz CI/CD oparte na Dockerze w GCP. Obecnie pracuję jako freelancer dla klientów z zagranicy i utrzymuję dwa własne systemy produkcyjne, w tym platformę analityki logów obsługującą 11 000+ logów/s. Dobra znajomość PostgreSQL, Redis, Elasticsearch, RabbitMQ i integracji API LLM.'
               }}
             </p>
           </Reveal>
@@ -259,7 +246,7 @@ function calculateDate(date1: Date, date2: Date | null): string {
                 <h3>{{ getTranslatedText(exp.position) }}</h3>
 
                 <div class="org">
-                  {{ exp.company }}
+                  {{ getTranslatedText(exp.company) }}
                 </div>
 
                 <ul>
@@ -367,42 +354,20 @@ function calculateDate(date1: Date, date2: Date | null): string {
               <div class="tags">
                 <span
                   v-for="(skill, si) in skillCategory.skills"
-                  :key="skill.name"
+                  :key="getTranslatedText(skill.name)"
                   class="tag"
                   :class="[
                     si === 0
                       ? 'tag-accent'
                       : '',
                   ]"
-                >{{ skill.name }}</span>
+                >{{ getTranslatedText(skill.name) }}</span>
               </div>
             </div>
           </Reveal>
 
           <Reveal
             :delay="1"
-            class="card r-side-card"
-          >
-            <h2 class="side-title">
-              {{ t('resume.interests.title') }}
-            </h2>
-
-            <div class="r-interests">
-              <div
-                v-for="interest in interests"
-                :key="getTranslatedText(interest.name)"
-                class="r-interest"
-              >
-                <span class="r-ico">
-                  <v-icon size="16">{{ interest.icon }}</v-icon>
-                </span>
-                {{ getTranslatedText(interest.name) }}
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal
-            :delay="2"
             class="card r-side-card"
           >
             <h2 class="side-title">
@@ -712,31 +677,6 @@ function calculateDate(date1: Date, date2: Date | null): string {
   color: var(--text-faint);
   font-family: var(--font-mono);
   margin-bottom: 8px;
-}
-
-.r-interests {
-  display: grid;
-  gap: 12px;
-}
-
-.r-interest {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 14.5px;
-  color: var(--text);
-}
-
-.r-ico {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
-  flex-shrink: 0;
 }
 
 .r-links-list {
