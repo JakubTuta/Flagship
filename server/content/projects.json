@@ -7,8 +7,8 @@
       "pl": "Samodzielnie hostowana analityka logów — SDK, backend i dashboard. Obserwowalność u siebie."
     },
     "description": {
-      "en": "Ledger is a self-hosted observability stack I built end to end across three repos. The Python SDK drops into any FastAPI, Django or Flask app as middleware and ships logs, errors and timings in the background. A FastAPI + Elasticsearch backend ingests and queries millions of records, and a Nuxt dashboard streams it all live with drag-and-drop panels.",
-      "pl": "Ledger to platforma obserwowalności, którą zbudowałem od początku do końca w trzech repozytoriach. SDK w Pythonie wpina się do dowolnej aplikacji FastAPI, Django lub Flask jako middleware i wysyła logi, błędy i metryki w tle. Backend na FastAPI i Elasticsearch przyjmuje i przeszukuje miliony rekordów, a dashboard w Nuxt streamuje wszystko na żywo z panelami drag & drop."
+      "en": "Ledger is a self-hosted observability stack I built end to end across three repos. The Python SDK drops into any FastAPI, Django or Flask app as middleware and ships logs, errors and timings in the background. A FastAPI and gRPC backend accepts any OpenTelemetry data, buffers it in RabbitMQ and stores it in PostgreSQL, and a Nuxt dashboard streams it all live with drag-and-drop panels.",
+      "pl": "Ledger to platforma obserwowalności, którą zbudowałem od początku do końca w trzech repozytoriach. SDK w Pythonie wpina się do dowolnej aplikacji FastAPI, Django lub Flask jako middleware i wysyła logi, błędy i metryki w tle. Backend na FastAPI i gRPC przyjmuje dane z dowolnego SDK OpenTelemetry, buforuje je w RabbitMQ i zapisuje w PostgreSQL, a dashboard w Nuxt streamuje wszystko na żywo z panelami drag & drop."
     },
     "url": "https://github.com/JakubTuta/Ledger-WEB",
     "repos": [
@@ -28,7 +28,8 @@
       "FastAPI",
       "Python",
       "PostgreSQL",
-      "Elasticsearch",
+      "gRPC",
+      "RabbitMQ",
       "Redis",
       "Docker"
     ],
@@ -46,8 +47,8 @@
         "pl": "Wielodostępowa agregacja logów skalująca się horyzontalnie"
       },
       {
-        "en": "Keeping queries under 50ms over millions of rows with Elasticsearch",
-        "pl": "Utrzymanie zapytań poniżej 50ms na milionach rekordów dzięki Elasticsearch"
+        "en": "Fast full-text log search with PostgreSQL trigram indexes",
+        "pl": "Szybkie wyszukiwanie pełnotekstowe w logach dzięki indeksom trigramowym PostgreSQL"
       },
       {
         "en": "Writing an SDK with near-zero overhead using background batching and retries",
@@ -335,8 +336,8 @@
       "pl": "Aplikacja do śledzenia książek — oceniaj w 8 wymiarach i dziel się półką."
     },
     "description": {
-      "en": "Minsik is a reading companion: track what you've read, are reading and want to read next, and rate books across eight dimensions like pacing and emotional impact instead of one blunt star score. A Nuxt frontend sits on a FastAPI + gRPC microservice backend that searches millions of titles and keeps importing fresh book data from Open Library and Google Books.",
-      "pl": "Minsik to towarzysz czytelnika: śledź co przeczytałeś, czytasz i planujesz, a książki oceniaj w ośmiu wymiarach — tempo, ładunek emocjonalny i inne — zamiast jedną tępą gwiazdką. Frontend w Nuxt stoi na mikroserwisowym backendzie FastAPI + gRPC, który przeszukuje miliony tytułów i nieustannie importuje świeże dane z Open Library i Google Books."
+      "en": "Minsik is a reading companion: track what you've read, are reading and want to read next, and rate books across eight dimensions like pacing and emotional impact instead of one blunt star score. A Nuxt frontend sits on a FastAPI + gRPC microservice backend that searches 300,000 books and keeps importing fresh book data from Open Library and Google Books.",
+      "pl": "Minsik to towarzysz czytelnika: śledź co przeczytałeś, czytasz i planujesz, a książki oceniaj w ośmiu wymiarach — tempo, ładunek emocjonalny i inne — zamiast jedną tępą gwiazdką. Frontend w Nuxt stoi na mikroserwisowym backendzie FastAPI + gRPC, który przeszukuje 300 000 książek i nieustannie importuje świeże dane z Open Library i Google Books."
     },
     "url": "https://github.com/JakubTuta/Minsik-web",
     "repos": [
@@ -355,6 +356,7 @@
       "FastAPI",
       "Python",
       "gRPC",
+      "PostgreSQL",
       "Elasticsearch",
       "Redis",
       "Docker"
@@ -496,8 +498,8 @@
       "pl": "Lokalny chat AI — uruchom LLM-y u siebie z Dockerem i Ollama, w pełni prywatnie."
     },
     "description": {
-      "en": "A chat app for running large language models locally with Ollama and Docker, so your conversations never leave your machine. Nuxt frontend, Django backend, MongoDB for history — sign in, pick a model, and chat without sending anything to the cloud.",
-      "pl": "Aplikacja czatu do uruchamiania dużych modeli językowych lokalnie z Ollama i Dockerem, dzięki czemu rozmowy nigdy nie opuszczają twojej maszyny. Frontend w Nuxt, backend Django, MongoDB na historię — zaloguj się, wybierz model i rozmawiaj bez wysyłania czegokolwiek do chmury."
+      "en": "A chat app for running large language models locally with Ollama and Docker, so your conversations never leave your machine. Ask questions about your own documents (RAG with pgvector), let models use MCP tools with your approval, or connect other apps through an OpenAI-compatible API. Nuxt frontend, FastAPI backend, PostgreSQL for history.",
+      "pl": "Aplikacja czatu do uruchamiania dużych modeli językowych lokalnie z Ollama i Dockerem, dzięki czemu rozmowy nigdy nie opuszczają twojej maszyny. Zadawaj pytania do własnych dokumentów (RAG z pgvector), pozwól modelom korzystać z narzędzi MCP za twoją zgodą albo podłącz inne aplikacje przez API zgodne z OpenAI. Frontend w Nuxt, backend FastAPI, PostgreSQL na historię."
     },
     "url": "https://github.com/JakubTuta/ReiChat",
     "demoUrl": null,
@@ -509,8 +511,10 @@
       "Nuxt.js",
       "TypeScript",
       "Python",
-      "Django",
-      "MongoDB",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "MCP",
       "Docker",
       "Ollama"
     ],
@@ -524,12 +528,12 @@
         "pl": "Konteneryzacja całego stacku z Dockerem"
       },
       {
-        "en": "Building a Django backend on MongoDB",
-        "pl": "Budowa backendu Django na MongoDB"
+        "en": "Hybrid document search with pgvector and PostgreSQL full-text search",
+        "pl": "Hybrydowe wyszukiwanie w dokumentach: pgvector i wyszukiwanie pełnotekstowe PostgreSQL"
       },
       {
-        "en": "User auth and session handling",
-        "pl": "Uwierzytelnianie użytkowników i obsługa sesji"
+        "en": "Tool calling over MCP with user approval",
+        "pl": "Wywoływanie narzędzi przez MCP za zgodą użytkownika"
       },
       {
         "en": "Streaming chat responses in real time",

@@ -147,7 +147,7 @@
       },
       "production": {
         "title": "Production-minded",
-        "body": "Systems that handle 10k+ events/sec, scale horizontally and stay observable in the real world."
+        "body": "Systems I load-test and keep observable — Ledger sustained 11,000+ logs/s on a single node in benchmarks."
       }
     },
     "contact": {

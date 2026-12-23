@@ -147,7 +147,7 @@
       },
       "production": {
         "title": "Myślenie produkcyjne",
-        "body": "Systemy obsługujące ponad 10 000 zdarzeń/s, skalujące się poziomo i pozostające obserwowalne w rzeczywistym świecie."
+        "body": "Systemy, które testuję pod obciążeniem i monitoruję — Ledger utrzymywał w testach ponad 11 000 logów/s na jednym serwerze."
       }
     },
     "contact": {

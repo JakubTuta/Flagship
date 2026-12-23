@@ -13,7 +13,7 @@ const { addPerson, addBreadcrumbs } = useStructuredData()
 
 addPerson({
   name: 'Jakub Tutka',
-  jobTitle: 'Software Engineer',
+  jobTitle: 'Backend / Full Stack Developer',
   email: 'jakubtutka02@gmail.com',
   image: '/images/profile.jpg',
   description: t('seo.pages.resume.description'),
@@ -221,8 +221,8 @@ function calculateDate(date1: Date, date2: Date | null): string {
           <Reveal class="block">
             <p class="r-summary">
               {{ locale === 'en'
-                ? 'Full stack software engineer with 3 years of professional experience building and running web applications and cloud services end to end: Python (FastAPI, Django) backends, TypeScript (React, Vue.js, Nuxt.js) frontends, and Docker-based CI/CD on GCP. Currently freelancing for international clients and running two self-built production systems, including a log analytics platform handling 11,000+ logs/second. Strong in PostgreSQL, Redis, Elasticsearch, RabbitMQ and LLM API integration.'
-                : 'Inżynier oprogramowania full stack z 3-letnim doświadczeniem zawodowym w budowaniu i utrzymywaniu aplikacji internetowych i usług chmurowych end-to-end: backend w Pythonie (FastAPI, Django), frontend w TypeScript (React, Vue.js, Nuxt.js) oraz CI/CD oparte na Dockerze w GCP. Obecnie pracuję jako freelancer dla klientów z zagranicy i utrzymuję dwa własne systemy produkcyjne, w tym platformę analityki logów obsługującą 11 000+ logów/s. Dobra znajomość PostgreSQL, Redis, Elasticsearch, RabbitMQ i integracji API LLM.'
+                ? 'Backend and full stack developer with 3+ years of professional experience in Python (FastAPI, Django) and TypeScript (React, Vue.js, Nuxt.js). Builds and runs web applications and cloud services end to end, from PostgreSQL and Redis to Docker-based CI/CD on GCP. Adds AI features to applications using the Anthropic and Gemini APIs, RAG and MCP. Author of Ledger, an open-source log analytics platform benchmarked at 11,000+ logs/second.'
+                : 'Backend i full stack developer z ponad 3-letnim doświadczeniem zawodowym w Pythonie (FastAPI, Django) i TypeScripcie (React, Vue.js, Nuxt.js). Tworzę i utrzymuję aplikacje webowe i usługi chmurowe: od PostgreSQL i Redisa po CI/CD z Dockerem na GCP. Wdrażam w aplikacjach funkcje AI z użyciem API Anthropic i Gemini, RAG i MCP. Autor Ledgera, platformy open source do analizy logów, która w testach przyjmowała ponad 11 000 logów/s.'
               }}
             </p>
           </Reveal>

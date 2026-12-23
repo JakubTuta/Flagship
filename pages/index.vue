@@ -72,7 +72,12 @@ const topBlogs = computed(() => {
     .slice(0, 3)
 })
 
-const yearsOfExperience = computed(() => new Date().getFullYear() - 2023)
+// Full years since the first job (July 2023), so it matches the "3+ years" in the CV
+const yearsOfExperience = computed(() => {
+  const now = new Date()
+
+  return now.getFullYear() - 2023 - Number(now.getMonth() < 6)
+})
 
 const stats = computed(() => [
   { value: yearsOfExperience.value, accent: '+', label: t('landingPage.stats.experience') },
